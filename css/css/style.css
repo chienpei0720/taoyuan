@@ -1,0 +1,1267 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap');
+:root {
+    --bg-ground: #faf9f6;
+    --bg-card: #f4f1ea;
+    --border-color: #e3dec9;
+    --text-main: #2b332b;
+    --text-sub: #4f4f4f;
+    --color-moss: #8f9779;
+    --color-blue: #889696;
+    --color-brick: #bc6c25;
+    --color-sand: #dda15e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-ground);
+    color: var(--text-main);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.7;
+}
+
+/* =========================================
+   頂部導覽列與下拉式選單
+   ========================================= */
+header {
+    background-color: var(--color-moss);
+    color: #fff;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow: visible;
+}
+
+header .nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1rem !important;
+    overflow: visible !important;
+}
+
+.logo {
+    color: #fff;
+    text-decoration: none;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.25rem;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+}
+
+nav a.active,
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+header .main-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 0.35rem !important;
+}
+
+header .main-nav .nav-item {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+}
+
+header .main-nav > a,
+header .main-nav .nav-item > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    writing-mode: horizontal-tb !important;
+    padding: 7px 12px !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+}
+
+header .main-nav .dropdown-menu {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    min-width: 190px !important;
+    background: #faf9f6 !important;
+    border: 1px solid #ded8c8 !important;
+    border-radius: 10px !important;
+    padding: 0.45rem 0 !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16) !important;
+    z-index: 9999 !important;
+}
+
+header .main-nav .nav-item:hover .dropdown-menu,
+header .main-nav .nav-item:focus-within .dropdown-menu {
+    display: block !important;
+}
+
+header .main-nav .dropdown-menu a {
+    display: block !important;
+    padding: 0.55rem 1rem !important;
+    color: #3a3f32 !important;
+    white-space: nowrap !important;
+    writing-mode: horizontal-tb !important;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+}
+
+header .main-nav .dropdown-menu a:hover {
+    background-color: #f3ede2 !important;
+    color: var(--color-brick) !important;
+    padding-left: 1.25rem !important;
+}
+
+/* =========================================
+   通用容器、標題與標籤
+   ========================================= */
+.hero {
+    max-width: 960px;
+    margin: 2.5rem auto 1.5rem;
+    padding: 2.2rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3.5rem;
+}
+
+.section-title {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.card,
+.article-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card h3 {
+    margin: 0.5rem 0;
+    font-size: 1.25rem;
+}
+
+.card p {
+    color: var(--text-sub);
+    margin-bottom: 0.6rem;
+}
+
+.card-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    color: #fff;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.4rem;
+}
+
+.tag-blue { background-color: var(--color-blue); }
+.tag-moss { background-color: var(--color-moss); }
+.tag-brick { background-color: var(--color-brick); }
+.tag-sand { background-color: var(--color-sand); }
+
+.btn {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--color-brick);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* 斜角圖片卡片 */
+.angle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.angle-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   景點導覽：2x2 山峰裁切卡片 (landmark.html)
+   ========================================= */
+.landmark-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.2rem;
+}
+
+.peak-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.peak-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.peak-img-wrap {
+    width: 100%;
+    height: 290px;
+    overflow: hidden;
+    position: relative;
+}
+
+.peak-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
+.peak-body {
+    padding: 0.8rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.peak-body h3 {
+    font-size: 1.3rem;
+    color: var(--text-main);
+    margin-bottom: 0.6rem;
+}
+
+.peak-body p {
+    color: var(--text-sub);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 1.2rem;
+    flex: 1;
+}
+
+.peak-btn {
+    align-self: flex-start;
+    background-color: var(--color-moss);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.55rem 1.35rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.peak-btn:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .landmark-grid {
+        grid-template-columns: 1fr;
+    }
+    .peak-img-wrap {
+        height: 230px;
+    }
+}
+
+/* =========================================
+   廟宇文化：四角圓邊橫圖條列 (deity.html)
+   ========================================= */
+.media-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.media-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+}
+
+.media-circle {
+    width: 300px;
+    height: 200px;
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.media-info {
+    flex: 1;
+}
+
+.media-info h3 {
+    font-size: 1.4rem;
+    margin: 0.4rem 0 0.6rem;
+    color: var(--text-main);
+}
+
+.media-info p {
+    color: var(--text-sub);
+    line-height: 1.7;
+    margin-bottom: 0.4rem;
+}
+
+.deity-btn {
+    margin-top: 1rem;
+    background-color: var(--color-blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 0.5rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.deity-btn:hover {
+    background-color: #6b7a7a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(136, 150, 150, 0.3);
+}
+
+/* 廟宇彈窗：寬度與照片造型 */
+.deity-modal-box {
+    max-width: 780px;
+}
+
+.deity-modal-intro {
+    color: var(--text-sub);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 1.4rem;
+    font-size: 0.95rem;
+}
+
+.deity-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 1.5rem;
+}
+
+.deity-gallery-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.deity-photo-wrap {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-card);
+}
+
+.deity-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.deity-gallery-item figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-sub);
+    text-align: center;
+    width: 100%;
+    line-height: 1.5;
+}
+
+.shape-arch { border-radius: 110px 110px 14px 14px; }
+.shape-leaf { border-radius: 48px 12px 48px 12px; }
+.shape-cut  { clip-path: polygon(10% 0, 90% 0, 100% 18%, 100% 82%, 90% 100%, 10% 100%, 0 82%, 0 18%); }
+.shape-pill { border-radius: 36px; }
+
+@media (max-width: 768px) {
+    .media-row {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+    }
+    .media-circle {
+        width: 100%;
+        height: 200px;
+    }
+    .deity-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   美食推薦：2x2 拍立得相片牆 (food.html)
+   ========================================= */
+.polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.8rem;
+    padding: 1rem 0.5rem 2rem;
+}
+
+.polaroid-card {
+    background-color: #ffffff;
+    border: 1px solid #e6e1d3;
+    border-radius: 6px;
+    padding: 16px 16px 26px 16px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.polaroid-card.tilt-left {
+    transform: rotate(-1.5deg);
+}
+
+.polaroid-card.tilt-right {
+    transform: rotate(1.5deg);
+}
+
+.polaroid-card:hover {
+    transform: rotate(0deg) translateY(-8px) scale(1.02);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16);
+    z-index: 2;
+}
+
+.polaroid-img-wrap {
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--bg-card);
+    margin-bottom: 1.1rem;
+}
+
+.polaroid-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding: 0 0.3rem;
+}
+
+.polaroid-body h3 {
+    font-size: 1.35rem;
+    color: var(--text-main);
+    margin: 0.3rem 0 0.5rem;
+}
+
+.polaroid-body p {
+    color: var(--text-sub);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 1.1rem;
+    flex: 1;
+}
+
+.polaroid-btn {
+    display: inline-block;
+    text-decoration: none;
+    background-color: transparent;
+    color: #5a7d8a;
+    border: 1.5px solid #5a7d8a;
+    border-radius: 999px;
+    padding: 0.4rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.25s ease;
+}
+
+.polaroid-btn:hover {
+    background-color: #5a7d8a;
+    color: #ffffff;
+}
+
+/* 美食彈窗樣式 */
+.food-modal-box {
+    max-width: 560px;
+}
+
+.food-modal-img-wrap {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 1.2rem;
+    background-color: var(--bg-card);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.food-modal-img-wrap img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+    display: block;
+}
+
+.food-modal-info {
+    color: var(--text-sub);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.65rem 1rem;
+}
+
+.food-modal-info strong {
+    color: var(--color-brick);
+}
+
+@media (max-width: 768px) {
+    .polaroid-grid {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+    }
+    .polaroid-card.tilt-left,
+    .polaroid-card.tilt-right {
+        transform: rotate(0deg);
+    }
+}
+
+/* =========================================
+   通用彈窗 (Modal)
+   ========================================= */
+.landmark-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.landmark-modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background-color: #ffffff;
+    border-radius: 16px;
+    max-width: 580px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 1.8rem;
+    position: relative;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background-color: var(--border-color);
+}
+
+.modal-box h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-main);
+}
+
+.modal-info-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+    color: var(--text-sub);
+    line-height: 1.6;
+}
+
+.modal-box p {
+    color: var(--text-main);
+    font-size: 0.98rem;
+    line-height: 1.75;
+}
+
+/* 限制景點彈窗內的圖片大小，不要爆版出現捲軸 */
+.modal-box img {
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+/* =========================================
+   景點 / 美食 / 廟宇：下拉選單跳轉高亮彈跳動畫
+   ========================================= */
+#shimen, #zhuwei, #bade, #lalashan,
+.polaroid-card,
+.media-row,
+.peak-card,
+.landmark-card {
+    scroll-margin-top: 100px;
+}
+
+#shimen:target, #zhuwei:target, #bade:target, #lalashan:target,
+.polaroid-card:target,
+.media-row:target,
+.peak-card:target,
+.landmark-card:target {
+    animation: highlightBounce 1.2s ease;
+}
+
+@keyframes highlightBounce {
+    0% {
+        transform: scale(1) translateY(0);
+        box-shadow: 0 0 0 0 rgba(188, 108, 37, 0);
+        background-color: #ffffff;
+    }
+    25% {
+        transform: scale(1.04) translateY(-10px);
+        box-shadow: 0 0 0 6px rgba(188, 108, 37, 0.35), 0 18px 36px rgba(188, 108, 37, 0.25);
+        background-color: #fff8f0;
+    }
+    55% {
+        transform: scale(1.01) translateY(-2px);
+        box-shadow: 0 0 0 3px rgba(188, 108, 37, 0.2);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+        background-color: #ffffff;
+    }
+}
+
+/* =========================================
+   頁尾與回到頂端按鈕
+   ========================================= */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--text-sub);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+}
+
+#backToTop,
+.back-to-top {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--color-moss);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 999;
+}
+
+/* =========================================
+   關於桃園：左右雙欄雜誌封面風頂部與動畫卡片 (taoyuan.html)
+   ========================================= */
+.ty-hero {
+    background: none;
+    color: var(--text-main);
+    box-shadow: none;
+    border-radius: 0;
+    padding: 2.8rem 1.5rem 2.2rem;
+    margin: 0 auto;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    text-align: left;
+}
+
+.ty-hero-text .hero-badge {
+    display: inline-block;
+    padding: 0.25rem 0.85rem;
+    border-radius: 6px;
+    background: #e6eff0;
+    border: 1px solid #cddbdd;
+    color: #466669;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+}
+
+.ty-hero-text h1 {
+    font-size: clamp(2.1rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.7rem;
+    color: var(--text-main);
+}
+
+.ty-hero-text p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-sub);
+    margin: 0;
+}
+
+/* 右側：會動的 TAOYUAN 桃園特色小動畫卡片 */
+.ty-anim-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(43, 51, 43, 0.12);
+    border: 4px solid #ffffff;
+    background: linear-gradient(160deg, #e8f3f1 0%, #f9f5eb 55%, #fdeee3 100%);
+    height: 270px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.ty-pond-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    background: linear-gradient(to top, rgba(136, 150, 150, 0.28), rgba(136, 150, 150, 0.05));
+    border-radius: 50% 50% 0 0 / 28px 28px 0 0;
+}
+
+.ty-anim-title {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(2.1rem, 3.8vw, 2.8rem);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: #2b332b;
+    text-shadow: 0 4px 0 rgba(255, 255, 255, 0.9);
+    display: flex;
+    gap: 0.04em;
+}
+
+.ty-anim-title span {
+    display: inline-block;
+    animation: letterBounce 2.4s ease-in-out infinite;
+}
+
+.ty-anim-title span:nth-child(2) { animation-delay: 0.1s; color: #bc6c25; }
+.ty-anim-title span:nth-child(3) { animation-delay: 0.2s; }
+.ty-anim-title span:nth-child(4) { animation-delay: 0.3s; color: #5f7161; }
+.ty-anim-title span:nth-child(5) { animation-delay: 0.4s; }
+.ty-anim-title span:nth-child(6) { animation-delay: 0.5s; color: #e87a3e; }
+.ty-anim-title span:nth-child(7) { animation-delay: 0.6s; }
+
+.ty-anim-sub {
+    position: relative;
+    z-index: 2;
+    margin-top: 0.35rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #6b766c;
+    background: rgba(255, 255, 255, 0.75);
+    padding: 0.18rem 0.85rem;
+    border-radius: 999px;
+}
+
+.ty-icon {
+    position: absolute;
+    z-index: 3;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+.icon-plane {
+    font-size: 2rem;
+    top: 22px;
+    left: -40px;
+    animation: flyAcross 7s linear infinite;
+}
+
+.icon-peach {
+    font-size: 2.3rem;
+    bottom: 34px;
+    left: 10%;
+    animation: bobBounce 2.6s ease-in-out infinite;
+}
+
+.icon-baseball {
+    font-size: 2rem;
+    top: 32px;
+    right: 11%;
+    animation: ballSpinBounce 3s ease-in-out infinite;
+}
+
+.icon-fish {
+    font-size: 1.9rem;
+    bottom: 18px;
+    right: 14%;
+    animation: fishSwim 4.5s ease-in-out infinite;
+}
+
+.icon-tofu {
+    bottom: 46px;
+    right: 26%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    animation: tofuWiggle 3.2s ease-in-out infinite;
+}
+
+.tofu-piece {
+    width: 24px;
+    height: 15px;
+    background: linear-gradient(145deg, #6e472b, #4a2e1a);
+    border: 1.5px solid #8c6244;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.tofu-stick {
+    width: 3px;
+    height: 14px;
+    background: #d2b48c;
+    border-radius: 2px;
+}
+
+@keyframes letterBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes flyAcross {
+    0% { transform: translate(0, 18px) rotate(-12deg); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translate(520px, -22px) rotate(-12deg); opacity: 0; }
+}
+
+@keyframes bobBounce {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-12px) rotate(6deg); }
+}
+
+@keyframes ballSpinBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-11px) rotate(180deg); }
+}
+
+@keyframes fishSwim {
+    0%, 100% { transform: translateX(0) scaleX(1); }
+    45% { transform: translateX(-70px) scaleX(1); }
+    50% { transform: translateX(-70px) scaleX(-1); }
+    95% { transform: translateX(0) scaleX(-1); }
+}
+
+@keyframes tofuWiggle {
+    0%, 100% { transform: rotate(-6deg) translateY(0); }
+    50% { transform: rotate(6deg) translateY(-8px); }
+}
+
+.ty-tabs-wrap {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 1.6rem;
+}
+
+/* 放大「地理位置 / 歷史沿革 / 埤塘文化」膠囊切換按鈕 */
+.ty-tabs {
+    gap: 0.6rem !important;
+    padding: 0.55rem !important;
+}
+
+.ty-tab-btn {
+    padding: 0.85rem 2.2rem !important;
+    font-size: 1.12rem !important;
+    font-weight: 700 !important;
+}
+
+/* 左邊兩張文字卡並排，行政區地圖直接放在最右邊（無卡片外框） */
+.ty-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.15fr;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.ty-map-card {
+    background: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.ty-map-card img {
+    max-width: 100%;
+    max-height: 320px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.ty-map-card span {
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .ty-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1.5rem;
+        padding: 2rem 1.5rem 1.5rem;
+    }
+    .ty-anim-card {
+        height: 220px;
+    }
+    .ty-tabs-wrap {
+        justify-content: center;
+    }
+    .ty-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   關於我：清爽左對齊雜誌編輯風標題區 (aboutme.html)
+   ========================================= */
+.about-header {
+    max-width: 1100px;
+    margin: 2.2rem auto 2rem;
+    padding: 0 1.5rem 1.6rem;
+    border-bottom: 2px solid var(--border-color);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.about-header-left .hero-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #c8642f;
+    background: #fff2ea;
+    border: 1px solid #f4d6c4;
+    padding: 0.22rem 0.8rem;
+    border-radius: 6px;
+    margin-bottom: 0.65rem;
+}
+
+.about-header-left h1 {
+    font-size: clamp(2rem, 3.8vw, 2.6rem);
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+}
+
+.about-header-left p {
+    color: var(--text-sub);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* 右側精簡作者標籤群 */
+.about-header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.meta-pill {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.88rem;
+    color: var(--text-sub);
+}
+
+.meta-pill strong {
+    color: var(--text-main);
+}
+
+header .main-nav .nav-item:last-child .dropdown-menu {
+    left: auto !important;
+    right: 0 !important;
+}
+
+/* =========================================
+   景點 / 美食 / 廟宇：下拉選單跳轉高亮彈跳動畫（不動圖片大小）
+   ========================================= */
+#shimen, #zhuwei, #bade, #lalashan,
+.polaroid-card,
+.media-row,
+.peak-card,
+.landmark-card {
+    scroll-margin-top: 100px;
+}
+
+#shimen:target, #zhuwei:target, #bade:target, #lalashan:target,
+.polaroid-card:target,
+.media-row:target,
+.peak-card:target,
+.landmark-card:target {
+    animation: highlightBounce 1.2s ease !important;
+}
+
+@keyframes highlightBounce {
+    0% {
+        transform: scale(1) translateY(0);
+        box-shadow: 0 0 0 0 rgba(188, 108, 37, 0);
+        background-color: #ffffff;
+    }
+    25% {
+        transform: scale(1.04) translateY(-10px);
+        box-shadow: 0 0 0 6px rgba(188, 108, 37, 0.35), 0 18px 36px rgba(188, 108, 37, 0.25);
+        background-color: #fff8f0;
+    }
+    55% {
+        transform: scale(1.01) translateY(-2px);
+        box-shadow: 0 0 0 3px rgba(188, 108, 37, 0.2);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+        background-color: #ffffff;
+    }
+}
+
+/* 強迫所有頁面保留右側捲軸空間，避免切換頁面時整頁左右跳動 */
+html {
+    overflow-y: scroll;
+}
+
+header .logo {
+    font-family: 'Noto Serif TC', serif !important;
+    font-size: 26px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.18em !important;
+    color: #ffffff !important;
+    position: relative !important;
+    padding-bottom: 4px !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
+    transition: transform 0.25s ease !important;
+}
+
+header .logo::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #dda15e, #e87a3e);
+    border-radius: 99px;
+    transform: translateX(-50%);
+    transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+header .logo:hover {
+    transform: translateY(-1px) !important;
+}
+
+header .logo:hover::after {
+    width: 100%;
+}
+
+/* 關於我：01、02、03 改為深色字 */
+.about-card-num {
+    color: var(--text-main) !important;
+    opacity: 1 !important;
+}
+
+/* 修正心得彈窗內作者頭像尺寸與文字擠壓 */
+.modal-box .reflection-avatar {
+    width: 100px !important;
+    height: 100px !important;
+    max-height: 100px !important;
+    flex: 0 0 100px !important;
+    margin-bottom: 0 !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+}
+
+.reflection-author-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+/* =========================================
+   手機版排版修正 (防止右邊空白溢位、導覽列爆版)
+   ========================================= */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 0.75rem 1rem !important;
+    }
+
+    header .nav-container {
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        gap: 0.5rem !important;
+    }
+
+    header .logo {
+        font-size: 20px !important;
+        letter-spacing: 0.08em !important;
+    }
+
+    /* 讓手機版導覽列自動換行置中，不會撐爆螢幕 */
+    header .main-nav {
+        width: 100% !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 0.25rem !important;
+    }
+
+    header .main-nav > a,
+    header .main-nav .nav-item > a {
+        font-size: 13.5px !important;
+        padding: 5px 8px !important;
+    }
+
+    /* 手機版取消固定寬度過大的內距 */
+    .container {
+        padding: 1.2rem 1rem 2.5rem !important;
+    }
+
+    .hero {
+        margin: 1rem auto !important;
+        padding: 1.5rem 1.2rem !important;
+    }
+
+    .hero h1 {
+        font-size: 1.65rem !important;
+    }
+}
