@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>景點導覽 | 走進桃仔園</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">走進桃仔園</a>
+            <button class="menu-toggle" aria-label="切換選單">☰</button>
+            <nav class="main-nav">
+                <a href="index.html">首頁</a>
+
+                <div class="nav-item has-dropdown">
+                    <a href="taoyuan.html">關於桃園</a>
+                    <div class="dropdown-menu">
+                        <a href="taoyuan.html#geo">地理位置</a>
+                        <a href="taoyuan.html#history">歷史沿革</a>
+                        <a href="taoyuan.html#pond">埤塘文化</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="landmark.html" class="active">景點導覽</a>
+                    <div class="dropdown-menu">
+                        <a href="landmark.html#shimen">石門水庫</a>
+                        <a href="landmark.html#zhuwei">竹圍漁港</a>
+                        <a href="landmark.html#bade">八德埤塘公園</a>
+                        <a href="landmark.html#lalashan">拉拉山自然保護區</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="food.html">美食推薦</a>
+                    <div class="dropdown-menu">
+                        <a href="food.html#migan">龍岡米干</a>
+                        <a href="food.html#daxi">大溪豆干</a>
+                        <a href="food.html#cake">佳樂蛋糕</a>
+                        <a href="food.html#cookie">阿仁牛軋餅</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="event.html">活動節慶</a>
+                    <div class="dropdown-menu">
+                        <a href="event.html#daxi-daxi">大溪大禧</a>
+                        <a href="event.html#migan-fest">龍岡米干節</a>
+                        <a href="event.html#iron-rose">鐵玫瑰音樂節</a>
+                        <a href="event.html#land-god">土地公國際民俗藝術節</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="deity.html">廟宇文化</a>
+                    <div class="dropdown-menu">
+                        <a href="deity.html#jingfu">景福宮</a>
+                        <a href="deity.html#sanyuan">八德三元宮</a>
+                        <a href="deity.html#wufu">南崁五福宮</a>
+                        <a href="deity.html#shoushan">壽山巖觀音寺</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="aboutme.html">關於我</a>
+                    <div class="dropdown-menu">
+                        <a href="aboutme.html#reflection">心得</a>
+                        <a href="aboutme.html#references">參考文獻</a>
+                        <a href="aboutme.html#intro">自我介紹</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+  <main class="container">
+    <h2 class="section-title">景點導覽</h2>
+
+    <section class="landmark-grid">
+      <!-- 景點 01：石門水庫 -->
+      <article class="peak-card" id="shimen">
+        <div class="peak-img-wrap">
+          <img src="image/石門水庫1.jpeg" alt="石門水庫">
+        </div>
+        <div class="peak-body">
+          <h3>石門水庫</h3>
+          <p>橫跨大溪區與龍潭區，湖光山色交映，四季賞櫻賞楓皆宜，還能順道品嚐活魚料理。</p>
+          <button type="button" class="peak-btn" onclick="openLandmark('shimen')">查看介紹</button>
+        </div>
+      </article>
+
+      <!-- 景點 02：竹圍漁港 -->
+      <article class="peak-card" id="zhuwei">
+        <div class="peak-img-wrap">
+          <img src="image/竹圍漁港1.jpg" alt="竹圍漁港">
+        </div>
+        <div class="peak-body">
+          <h3>竹圍漁港</h3>
+          <p>北桃園最具代表性的觀光漁港，漁貨直銷中心熱鬧，傍晚還能欣賞海邊夕陽。</p>
+          <button type="button" class="peak-btn" onclick="openLandmark('zhuwei')">查看介紹</button>
+        </div>
+      </article>
+
+      <!-- 景點 03：八德埤塘公園 -->
+      <article class="peak-card" id="bade">
+        <div class="peak-img-wrap">
+          <img src="image/八德埤塘公園1.jpg" alt="八德埤塘公園">
+        </div>
+        <div class="peak-body">
+          <h3>八德埤塘公園</h3>
+          <p>保留完整自然水岸與生態景觀，占地約五公頃，是桃園埤塘文化轉型的代表。</p>
+          <button type="button" class="peak-btn" onclick="openLandmark('bade')">查看介紹</button>
+        </div>
+      </article>
+
+      <!-- 景點 04：拉拉山自然保護區 -->
+      <article class="peak-card" id="lalashan">
+        <div class="peak-img-wrap">
+          <img src="image/拉拉山自然保護區1.jpg" alt="拉拉山自然保護區">
+        </div>
+        <div class="peak-body">
+          <h3>拉拉山自然保護區</h3>
+          <p>擁有壯麗巨木群與森林步道，空氣清新、雲霧繚繞，是走訪高海拔山林的熱門路線。</p>
+          <button type="button" class="peak-btn" onclick="openLandmark('lalashan')">查看介紹</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- 景點詳細介紹彈窗 -->
+  <div id="landmarkModal" class="landmark-modal" onclick="if (event.target === this) closeLandmark()">
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="關閉介紹" onclick="closeLandmark()">&times;</button>
+      <img id="modalImg" src="" alt="">
+      <h3 id="modalTitle"></h3>
+      <div id="modalInfo" class="modal-info-box"></div>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 走進桃仔園 | 網頁設計 運傳3A 陳謙霈</p>
+  </footer>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="回到頂端" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&uarr;</button>
+
+  <script src="js/main.js"></script>
+  <script>
+    const landmarkData = {
+      shimen: {
+        title: "石門水庫",
+        img: "image/石門水庫2.jpg",
+        address: "桃園市大溪區復興里環湖路一段 68 號",
+        hours: "週一至週五 08:00-17:00；週六、日 08:00-18:00",
+        desc: "兼具灌溉、發電、給水與防洪等多重功能，內有溪洲公園，園內湖光山色交映，春季賞櫻、秋季賞楓皆是絕佳去處，並可順道品嚐遠近馳名的活魚料理。"
+      },
+      zhuwei: {
+        title: "竹圍漁港",
+        img: "image/竹圍漁港2.jpeg",
+        address: "桃園市大園區沙崙里漁港路 451 巷 25 號",
+        hours: "每日 08:00-18:00（漁貨直銷中心營業時間）",
+        desc: "位於大園區沙崙里，是北桃園最具代表性的觀光漁港，除了新鮮海產與代客料理，港邊夕陽與彩虹橋也是熱門打卡點。"
+      },
+      bade: {
+        title: "八德埤塘公園",
+        img: "image/八德埤塘公園2.jpg",
+        address: "桃園市八德區大竹里興豐路 1315 號",
+        hours: "24 小時全天開放",
+        desc: "位於八德區興豐路旁，園區保留完整的自然水岸與步道，適合親子散步與賞鳥。"
+      },
+      lalashan: {
+        title: "拉拉山自然保護區",
+        img: "image/拉拉山自然保護區2.jpg",
+        address: "桃園市復興區華陵里",
+        hours: "依林業主管機關公告為準",
+        desc: "以紅檜與台灣扁柏巨木群聞名，林道平緩好走，能近距離感受高山森林的靜謐與生態多樣性，夏季也常搭配周邊水蜜桃產季一起安排。"
+      }
+    };
+
+    function openLandmark(key) {
+      const data = landmarkData[key];
+      if (!data) return;
+
+      document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalImg").src = data.img;
+      document.getElementById("modalImg").alt = data.title;
+      document.getElementById("modalInfo").innerHTML =
+        `<div><strong>地址：</strong>${data.address}</div>` +
+        `<div><strong>開放時間：</strong>${data.hours}</div>`;
+      document.getElementById("modalDesc").textContent = data.desc;
+      document.getElementById("landmarkModal").classList.add("show");
+    }
+
+    function closeLandmark() {
+      document.getElementById("landmarkModal").classList.remove("show");
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeLandmark();
+      }
+    });
+  </script>
+</body>
+</html>

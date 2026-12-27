@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美食推薦｜走進桃仔園</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">走進桃仔園</a>
+            <button class="menu-toggle" aria-label="切換選單">☰</button>
+            <nav class="main-nav">
+                <a href="index.html">首頁</a>
+
+                <div class="nav-item has-dropdown">
+                    <a href="taoyuan.html">關於桃園</a>
+                    <div class="dropdown-menu">
+                        <a href="taoyuan.html#geo">地理位置</a>
+                        <a href="taoyuan.html#history">歷史沿革</a>
+                        <a href="taoyuan.html#pond">埤塘文化</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="landmark.html">景點導覽</a>
+                    <div class="dropdown-menu">
+                        <a href="landmark.html#shimen">石門水庫</a>
+                        <a href="landmark.html#zhuwei">竹圍漁港</a>
+                        <a href="landmark.html#bade">八德埤塘公園</a>
+                        <a href="landmark.html#lalashan">拉拉山自然保護區</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="food.html" class="active">美食推薦</a>
+                    <div class="dropdown-menu">
+                        <a href="food.html#migan">龍岡米干</a>
+                        <a href="food.html#daxi">大溪豆乾</a>
+                        <a href="food.html#cake">佳樂蛋糕</a>
+                        <a href="food.html#cookie">阿仁牛軋餅</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="event.html">活動節慶</a>
+                    <div class="dropdown-menu">
+                        <a href="event.html#daxi-daxi">大溪大禧</a>
+                        <a href="event.html#migan-fest">龍岡米干節</a>
+                        <a href="event.html#iron-rose">鐵玫瑰音樂節</a>
+                        <a href="event.html#land-god">土地公國際民俗藝術節</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="deity.html">廟宇文化</a>
+                    <div class="dropdown-menu">
+                        <a href="deity.html#jingfu">景福宮</a>
+                        <a href="deity.html#sanyuan">八德三元宮</a>
+                        <a href="deity.html#wufu">南崁五福宮</a>
+                        <a href="deity.html#shoushan">壽山巖觀音寺</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="aboutme.html">關於我</a>
+                    <div class="dropdown-menu">
+                        <a href="aboutme.html#reflection">心得</a>
+                        <a href="aboutme.html#references">參考文獻</a>
+                        <a href="aboutme.html#intro">自我介紹</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">美食推薦</h2>
+        <div class="polaroid-grid">
+            <!-- 美食 01：龍岡米干 -->
+            <article class="polaroid-card tilt-left" id="migan">
+                <div class="polaroid-img-wrap">
+                    <img src="image/ricenoodle2.jpg" alt="龍岡米干">
+                </div>
+                <div class="polaroid-body">
+                    <span class="card-tag tag-brick">01</span>
+                    <h3>龍岡米干</h3>
+                    <p>中壢龍岡地區獨有的滇緬米食文化，湯頭濃郁、配料豐富。</p>
+                    <button type="button" class="polaroid-btn" onclick="openFoodModal('migan')">店家推薦 →</button>
+                </div>
+            </article>
+
+            <!-- 美食 02：大溪豆乾 -->
+            <article class="polaroid-card tilt-right" id="daxi">
+                <div class="polaroid-img-wrap">
+                    <img src="image/tofuskin2.jpg" alt="大溪豆乾">
+                </div>
+                <div class="polaroid-body">
+                    <span class="card-tag tag-brick">02</span>
+                    <h3>大溪豆乾</h3>
+                    <p>大溪老街最具代表性的傳統名產，滷香入味、口感紮實。</p>
+                    <button type="button" class="polaroid-btn" onclick="openFoodModal('daxi')">店家推薦 →</button>
+                </div>
+            </article>
+
+            <!-- 美食 03：佳樂蛋糕 -->
+            <article class="polaroid-card tilt-right" id="cake">
+                <div class="polaroid-img-wrap">
+                    <img src="image/cake1.jpg" alt="佳樂蛋糕">
+                </div>
+                <div class="polaroid-body">
+                    <span class="card-tag tag-brick">03</span>
+                    <h3>佳樂蛋糕</h3>
+                    <p>桃園經典老字號甜點，招牌波士頓派綿密不膩口。</p>
+                    <button type="button" class="polaroid-btn" onclick="openFoodModal('cake')">店家推薦 →</button>
+                </div>
+            </article>
+
+            <!-- 美食 04：阿仁牛軋餅 -->
+            <article class="polaroid-card tilt-left" id="cookie">
+                <div class="polaroid-img-wrap">
+                    <img src="image/cookie3.png" alt="阿仁牛軋餅">
+                </div>
+                <div class="polaroid-body">
+                    <span class="card-tag tag-brick">04</span>
+                    <h3>阿仁牛軋餅</h3>
+                    <p>鹹甜交織的酥脆蘇打餅與Q軟內餡，是在地人氣伴手禮。</p>
+                    <button type="button" class="polaroid-btn" onclick="openFoodModal('cookie')">店家推薦 →</button>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- 美食推薦店家彈窗 -->
+    <div id="foodModal" class="landmark-modal" onclick="if (event.target === this) closeFoodModal()">
+        <div class="modal-box food-modal-box">
+            <button type="button" class="modal-close" aria-label="關閉" onclick="closeFoodModal()">&times;</button>
+            <div class="food-modal-img-wrap">
+                <img id="foodModalImg" src="" alt="">
+            </div>
+            <h3 id="foodModalTitle"></h3>
+            <p class="food-modal-info"><strong>推薦店家：</strong><span id="foodModalShop"></span></p>
+            <p class="food-modal-info"><strong>店家地址：</strong><span id="foodModalAddress"></span></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 走進桃仔園｜網頁設計 運傳3A 陳謙霈</p>
+    </footer>
+
+    <button id="backToTop" aria-label="回到頂部">↑</button>
+    <script src="js/main.js"></script>
+
+    <!-- 美食彈窗資料（這裡可以直接修改照片檔名、推薦店家與地址） -->
+    <script>
+        const foodData = {
+            migan: {
+                title: "龍岡米干",
+                img: "image/ricenoodle.jpg",
+                shop: "阿美米干",
+                address: "桃園市平鎮區中山路 62 號"
+            },
+            daxi: {
+                title: "大溪豆乾",
+                img: "image/tofuskin3.jpg",
+                shop: "老阿伯現滷豆干",
+                address: "桃園市大溪區中正路 37 號"
+            },
+            cake: {
+                title: "佳樂蛋糕",
+                img: "image/cakeshop.jpg",
+                shop: "佳樂精緻蛋糕專賣店 桃園總店",
+                address: "桃園市桃園區民生路 124 號"
+            },
+            cookie: {
+                title: "阿仁牛軋餅",
+                img: "image/cookie2.jpeg",
+                shop: "阿仁牛軋餅 桃園總店",
+                address: "桃園市八德區義勇街 65 號"
+            }
+        };
+
+        function openFoodModal(key) {
+            const data = foodData[key];
+            if (!data) return;
+
+            document.getElementById("foodModalTitle").textContent = data.title;
+            document.getElementById("foodModalImg").src = data.img;
+            document.getElementById("foodModalImg").alt = data.title;
+            document.getElementById("foodModalShop").textContent = data.shop;
+            document.getElementById("foodModalAddress").textContent = data.address;
+
+            document.getElementById("foodModal").classList.add("show");
+        }
+
+        function closeFoodModal() {
+            document.getElementById("foodModal").classList.remove("show");
+        }
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closeFoodModal();
+        });
+    </script>
+</body>
+</html>
+

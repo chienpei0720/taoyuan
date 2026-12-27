@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>走進桃仔園｜桃園在地旅遊與文化誌</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 首頁專屬精緻化樣式 */
+        .home-hero {
+            position: relative;
+            min-height: 440px;
+            border-radius: 0 0 28px 28px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4.5rem 1.5rem 5.5rem;
+            background:
+                linear-gradient(135deg, rgba(64, 79, 73, 0.78) 0%, rgba(120, 103, 86, 0.68) 100%),
+                url("image/airport5.jpg") center / cover no-repeat;
+            color: #ffffff;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .home-hero-inner {
+            max-width: 780px;
+            position: relative;
+            z-index: 2;
+            animation: heroFadeUp 0.75s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            backdrop-filter: blur(4px);
+            font-size: 0.88rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.1rem;
+        }
+
+        .home-hero h1 {
+            font-size: clamp(2.1rem, 4.8vw, 3.3rem);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+            color: #ffffff;
+        }
+
+        .home-hero-sub {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffe3d1;
+            margin-bottom: 1.1rem;
+            letter-spacing: 0.04em;
+        }
+
+        .home-hero-desc {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 1.8rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn-primary,
+        .hero-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.72rem 1.7rem;
+            border-radius: 999px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .hero-btn-primary {
+            background-color: #e87a3e;
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(232, 122, 62, 0.4);
+        }
+
+        .hero-btn-primary:hover {
+            background-color: #d6682c;
+            transform: translateY(-2px);
+        }
+
+        .hero-btn-secondary {
+            background-color: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.28);
+            transform: translateY(-2px);
+        }
+
+        /* 桃園亮點數字條 */
+        .stats-bar {
+            max-width: 960px;
+            margin: -2.4rem auto 2.8rem;
+            padding: 1.35rem 1.5rem;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0.25rem 0.5rem;
+            border-right: 1px dashed #e2ded3;
+        }
+
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-num {
+            display: block;
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--color-brick);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-top: 0.3rem;
+        }
+
+        /* 探索桃園：圖文卡片牆 */
+        .home-section-head {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .home-section-head .section-title {
+            margin-bottom: 0.45rem;
+        }
+
+        .home-section-head p {
+            color: var(--text-sub);
+            font-size: 0.96rem;
+        }
+
+        .home-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .home-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.045);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .home-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .home-card-thumb {
+            width: 100%;
+            height: 175px;
+            overflow: hidden;
+            background-color: #eceae2;
+            position: relative;
+        }
+
+        .home-card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .home-card:hover .home-card-thumb img {
+            transform: scale(1.07);
+        }
+
+        .home-card-body {
+            padding: 1.25rem 1.4rem 1.4rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .home-card-body h3 {
+            font-size: 1.25rem;
+            margin: 0.55rem 0 0.5rem;
+            color: var(--text-main);
+        }
+
+        .home-card-body p {
+            font-size: 0.93rem;
+            line-height: 1.7;
+            color: var(--text-sub);
+            flex: 1;
+            margin-bottom: 1.1rem;
+        }
+
+        .home-card-body .btn {
+            align-self: flex-start;
+        }
+
+        @keyframes heroFadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 760px) {
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                margin: -1.8rem 1rem 2.2rem;
+            }
+            .stat-item:nth-child(2) {
+                border-right: none;
+            }
+            .home-hero {
+                min-height: 390px;
+                padding: 3.5rem 1.2rem 4.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">走進桃仔園</a>
+            <button class="menu-toggle" aria-label="切換選單">☰</button>
+            <nav class="main-nav">
+                <a href="index.html" class="active">首頁</a>
+
+                <div class="nav-item has-dropdown">
+                    <a href="taoyuan.html">關於桃園</a>
+                    <div class="dropdown-menu">
+                        <a href="taoyuan.html#geo">地理位置</a>
+                        <a href="taoyuan.html#history">歷史沿革</a>
+                        <a href="taoyuan.html#pond">埤塘文化</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="landmark.html">景點導覽</a>
+                    <div class="dropdown-menu">
+                        <a href="landmark.html#shimen">石門水庫</a>
+                        <a href="landmark.html#zhuwei">竹圍漁港</a>
+                        <a href="landmark.html#bade">八德埤塘公園</a>
+                        <a href="landmark.html#lalashan">拉拉山自然保護區</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="food.html">美食推薦</a>
+                    <div class="dropdown-menu">
+                        <a href="food.html#migan">龍岡米干</a>
+                        <a href="food.html#daxi">大溪豆干</a>
+                        <a href="food.html#cake">佳樂蛋糕</a>
+                        <a href="food.html#cookie">阿仁牛軋餅</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="event.html">活動節慶</a>
+                    <div class="dropdown-menu">
+                        <a href="event.html#migan-fest">龍岡米干節</a>
+                        <a href="event.html#daxi-daxi">大溪大禧</a>
+                        <a href="event.html#land-god">土地公國際民俗藝術節</a>
+                        <a href="event.html#iron-rose">鐵玫瑰音樂節</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="deity.html">廟宇文化</a>
+                    <div class="dropdown-menu">
+                        <a href="deity.html#jingfu">景福宮</a>
+                        <a href="deity.html#sanyuan">八德三元宮</a>
+                        <a href="deity.html#wufu">南崁五福宮</a>
+                        <a href="deity.html#shoushan">壽山巖觀音寺</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="aboutme.html">關於我</a>
+                    <div class="dropdown-menu">
+                        <a href="aboutme.html#reflection">心得</a>
+                        <a href="aboutme.html#references">參考文獻</a>
+                        <a href="aboutme.html#intro">自我介紹</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 滿版氛圍主視覺區 -->
+    <section class="home-hero">
+        <div class="home-hero-inner">
+            <span class="hero-badge">桃園在地旅遊與文化誌</span>
+            <h1>歡迎來到桃園</h1>
+            <p class="home-hero-sub">走進千塘之鄉，探索山海交織與多元文化共融的城市魅力。</p>
+            <p class="home-hero-desc">
+                桃園市位於臺灣西北部，從沿海漁港、紅土台地到拉拉山巨木群，百年埤塘水利智慧與現代都市發展並行。<br>
+				閩南、客家、原住民、眷村及東南亞新住民文化在此交會，交織出獨具風味的美食、信仰與節慶盛會。
+            </p>
+            <div class="hero-actions">
+                <a href="landmark.html" class="hero-btn-primary">探索景點 →</a>
+                <a href="food.html" class="hero-btn-secondary">在地美食</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 桃園亮點數字條 -->
+    <section class="stats-bar" aria-label="桃園城市亮點">
+        <div class="stat-item">
+            <span class="stat-num">13</span>
+            <span class="stat-label">個行政區</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">230萬+</span>
+            <span class="stat-label">多元共融人口</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">8,846</span>
+            <span class="stat-label">全盛時期埤塘數</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">4</span>
+            <span class="stat-label">大年度指標節慶</span>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="home-section-head">
+            <h2 class="section-title">探索桃園</h2>
+            <p>從地理人文、山海景點到廟宇節慶，帶你一步步認識這座多元而迷人的城市。</p>
+        </div>
+
+        <div class="home-card-grid">
+            <article class="home-card">
+                <div class="home-card-thumb">
+                    <img src="image/11.png" alt="關於桃園">
+                </div>
+                <div class="home-card-body">
+                    <span class="card-tag tag-blue">認識在地</span>
+                    <h3>關於桃園</h3>
+                    <p>深入了解地理位置、歷史沿革與獨特的千塘之鄉埤塘文化。</p>
+                    <a href="taoyuan.html" class="btn">前往探索 →</a>
+                </div>
+            </article>
+
+            <article class="home-card">
+                <div class="home-card-thumb">
+                    <img src="image/12.png" alt="景點導覽">
+                </div>
+                <div class="home-card-body">
+                    <span class="card-tag tag-moss">自然風光</span>
+                    <h3>景點導覽</h3>
+                    <p>走訪石門水庫、竹圍漁港、八德埤塘公園與拉拉山自然保護區。</p>
+                    <a href="landmark.html" class="btn">前往探索 →</a>
+                </div>
+            </article>
+
+            <article class="home-card">
+                <div class="home-card-thumb">
+                    <img src="image/13.png" alt="美食推薦">
+                </div>
+                <div class="home-card-body">
+                    <span class="card-tag tag-brick">在地滋味</span>
+                    <h3>美食推薦</h3>
+                    <p>品嚐龍岡米干、大溪豆干、佳樂蛋糕與阿仁牛軋餅等經典美味。</p>
+                    <a href="food.html" class="btn">前往探索 →</a>
+                </div>
+            </article>
+
+            <article class="home-card">
+                <div class="home-card-thumb">
+                    <img src="image/14.png" alt="活動節慶">
+                </div>
+                <div class="home-card-body">
+                    <span class="card-tag tag-sand">文化盛事</span>
+                    <h3>活動節慶</h3>
+                    <p>感受龍岡米干節、大溪大禧、土地公國際民俗藝術節與鐵玫瑰音樂節。</p>
+                    <a href="event.html" class="btn">前往探索 →</a>
+                </div>
+            </article>
+
+            <article class="home-card">
+                <div class="home-card-thumb">
+                    <img src="image/15.png" alt="廟宇文化">
+                </div>
+                <div class="home-card-body">
+                    <span class="card-tag tag-brick">信仰巡禮</span>
+                    <h3>廟宇文化</h3>
+                    <p>探索景福宮、八德三元宮、南崁五福宮與壽山巖觀音寺的百年底蘊。</p>
+                    <a href="deity.html" class="btn">前往探索 →</a>
+                </div>
+            </article>
+
+            <article class="home-card">
+                <div class="home-card-thumb">
+                    <img src="image/16.png" alt="關於我">
+                </div>
+                <div class="home-card-body">
+                    <span class="card-tag tag-blue">製作紀錄</span>
+                    <h3>關於我</h3>
+                    <p>查看本網站的創作心得、參考文獻與作者自我介紹。</p>
+                    <a href="aboutme.html" class="btn">前往探索 →</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 走進桃仔園｜網頁設計 運傳3A 陳謙霈</p>
+    </footer>
+
+    <button id="backToTop" aria-label="回到頂部">↑</button>
+    <script src="js/main.js"></script>
+</body>
+</html>

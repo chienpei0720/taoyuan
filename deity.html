@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>廟宇文化｜走進桃仔園</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">走進桃仔園</a>
+            <button class="menu-toggle" aria-label="切換選單">☰</button>
+            <nav class="main-nav">
+                <a href="index.html">首頁</a>
+
+                <div class="nav-item has-dropdown">
+                    <a href="taoyuan.html">關於桃園</a>
+                    <div class="dropdown-menu">
+                        <a href="taoyuan.html#geo">地理位置</a>
+                        <a href="taoyuan.html#history">歷史沿革</a>
+                        <a href="taoyuan.html#pond">埤塘文化</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="landmark.html">景點導覽</a>
+                    <div class="dropdown-menu">
+                        <a href="landmark.html#shimen">石門水庫</a>
+                        <a href="landmark.html#zhuwei">竹圍漁港</a>
+                        <a href="landmark.html#bade">八德埤塘公園</a>
+                        <a href="landmark.html#lalashan">拉拉山自然保護區</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="food.html">美食推薦</a>
+                    <div class="dropdown-menu">
+                        <a href="food.html#migan">龍岡米干</a>
+                        <a href="food.html#daxi">大溪豆干</a>
+                        <a href="food.html#cake">佳樂蛋糕</a>
+                        <a href="food.html#cookie">阿仁牛軋餅</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="event.html">活動節慶</a>
+                    <div class="dropdown-menu">
+                        <a href="event.html#daxi-daxi">大溪大禧</a>
+                        <a href="event.html#migan-fest">龍岡米干節</a>
+                        <a href="event.html#iron-rose">鐵玫瑰音樂節</a>
+                        <a href="event.html#land-god">土地公國際民俗藝術節</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="deity.html" class="active">廟宇文化</a>
+                    <div class="dropdown-menu">
+                        <a href="deity.html#jingfu">景福宮</a>
+                        <a href="deity.html#sanyuan">八德三元宮</a>
+                        <a href="deity.html#wufu">南崁五福宮</a>
+                        <a href="deity.html#shoushan">壽山巖觀音寺</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="aboutme.html">關於我</a>
+                    <div class="dropdown-menu">
+                        <a href="aboutme.html#reflection">心得</a>
+                        <a href="aboutme.html#references">參考文獻</a>
+                        <a href="aboutme.html#intro">自我介紹</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">廟宇文化</h2>
+        <div class="media-list">
+            <div class="media-row" id="jingfu">
+                <img src="image/jingfu.jpg.jpg" alt="景福宮" class="media-circle">
+                <div class="media-info">
+                    <span class="card-tag tag-brick">01</span>
+                    <h3>景福宮</h3>
+                    <p><strong>地址：</strong>桃園市桃園區中和里中正路 208 號</p>
+                    <p>在地人俗稱「桃園大廟」，創建於清乾隆十年（1745 年），主祀開漳聖王，是桃園區最具代表性的信仰與城市發展核心。廟宇建築結合漳州派精湛木雕、石雕與交趾陶工藝，為市定古蹟，見證了桃園老城區兩百多年來的繁華與變遷。</p>
+                    <button type="button" class="deity-btn" onclick="openDeityModal('jingfu')">查看更多照片 →</button>
+                </div>
+            </div>
+
+            <div class="media-row" id="sanyuan">
+                <img src="image/sanyuan-temple1.jpg.jpg" alt="八德三元宮" class="media-circle">
+                <div class="media-info">
+                    <span class="card-tag tag-brick">02</span>
+                    <h3>八德三元宮</h3>
+                    <p><strong>地址：</strong>桃園市八德區興仁里中山路 2 號</p>
+                    <p>創建於清乾隆年間，主祀天、地、水三官大帝，是八德區歷史最悠久的信仰中心。廟內保存多方清代古匾與名匠石雕作品，每年農曆二月初二舉行的「祈龜文化祭」更是地方重要民俗盛事，展現濃厚的人情味與傳統文化底蘊。</p>
+                    <button type="button" class="deity-btn" onclick="openDeityModal('sanyuan')">查看更多照片 →</button>
+                </div>
+            </div>
+
+            <div class="media-row" id="wufu">
+                <img src="image/wufu-temple1.jpg.png" alt="南崁五福宮" class="media-circle">
+                <div class="media-info">
+                    <span class="card-tag tag-brick">03</span>
+                    <h3>南崁五福宮</h3>
+                    <p><strong>地址：</strong>桃園市蘆竹區五福里五福路 1 號</p>
+                    <p>主祀玄壇元帥（武財神趙公明），歷史可追溯至明鄭時期，是桃園市最古老的寺廟之一，並列為市定古蹟。鎮廟之寶「天爐」為清道光年間所鑄，香火鼎盛，每年吸引大批信眾與企業家前來參拜求財，祈求事業順遂。</p>
+                    <button type="button" class="deity-btn" onclick="openDeityModal('wufu')">查看更多照片 →</button>
+                </div>
+            </div>
+
+            <div class="media-row" id="shoushan">
+                <img src="image/shoushan-temple1.jpg.jpg" alt="壽山巖觀音寺" class="media-circle">
+                <div class="media-info">
+                    <span class="card-tag tag-brick">04</span>
+                    <h3>壽山巖觀音寺</h3>
+                    <p><strong>地址：</strong>桃園市龜山區嶺頂里萬壽路二段 6 巷 111 號</p>
+                    <p>在地人慣稱「嶺頂廟」，創建於清乾隆七年（1742 年），主祀觀世音菩薩，為市定古蹟。寺廟依山而建、環境清幽，融合閩南與日式建築美學，每年農曆六月觀音菩薩成道日前夕舉辦的「觀音菩薩文化節」與舞龍燈會更是地方盛典。</p>
+                    <button type="button" class="deity-btn" onclick="openDeityModal('shoushan')">查看更多照片 →</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 廟宇更多照片與介紹彈窗 -->
+    <div id="deityModal" class="landmark-modal" onclick="if (event.target === this) closeDeityModal()">
+        <div class="modal-box deity-modal-box">
+            <button type="button" class="modal-close" aria-label="關閉" onclick="closeDeityModal()">&times;</button>
+            <h3 id="deityModalTitle"></h3>
+            <p id="deityModalIntro" class="deity-modal-intro"></p>
+            <div id="deityGallery" class="deity-gallery"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 走進桃仔園｜網頁設計 運傳3A 陳謙霈</p>
+    </footer>
+
+    <button id="backToTop" aria-label="回到頂部">↑</button>
+    <script src="js/main.js"></script>
+
+    <script>
+        const deityData = {
+            jingfu: {
+                title: "景福宮｜更多照片",
+                intro: "景福宮不僅是桃園區最具代表性的信仰中心，周邊的廟前廣場與夜間點燈噴水池也展現了老城區熱鬧又壯觀的風貌。",
+                photos: [
+                    { src: "image/jingfu2.jpg.jpg", shape: "shape-arch", caption: "照片 1：廟宇俯視圖" },
+                    { src: "image/jingfu3.jpg", shape: "shape-leaf", caption: "照片 2：廟前噴水池" }
+                ]
+            },
+            sanyuan: {
+                title: "八德三元宮｜更多照片",
+                intro: "農曆二月初二的祈龜大典。超過千公斤的巨型糯米平安龜供信眾參拜，象徵健康與長壽。擲筊中籤者可將龜帶回家，象徵把福氣帶回。場面壯觀熱鬧，是當地的信仰盛事。",
+                photos: [
+                    { src: "image/sanyuan-templelittleturtle.jpg.jpg", shape: "shape-arch", caption: "照片 1：滿桌平安龜祈福" },
+                    { src: "image/sanyuan-templebigturtle.jpg.jpg", shape: "shape-leaf", caption: "照片 2：八德市福德會製作2000多台斤糯米平安龜" }
+                ]
+            },
+            wufu: {
+                title: "南崁五福宮｜更多照片",
+                intro: "南崁五福宮為桃園市定古蹟，每年農曆三月的「武財神文化祭」最受矚目，熱鬧的祈福儀式、民俗表演，讓人彷彿置身於傳統文化嘉年華。此外，農曆七月的中元普渡祭更展現台灣獨特的信仰文化，讓你體驗與平日不同的熱鬧氛圍。",
+                photos: [
+                    { src: "image/wufu-temple2.jpg.jpg", shape: "shape-arch", caption: "照片 1：開臺正財神匾額與廟門" },
+                    { src: "image/wufu-temple3.jpeg", shape: "shape-leaf", caption: "照片 2：武財神正殿神尊" }
+                ]
+            },
+            shoushan: {
+                title: "壽山巖觀音寺｜更多照片",
+                intro: "寺前的寶石陶九龍壁為台灣戶外最大型陶瓷藝術，蓮花池中的神黿為龍頭龜身造型，象徵長壽與福氣，搭配優雅仙鶴、假山與水池造景，是信徒與旅客最愛的打卡點之一！",
+                photos: [
+                    { src: "image/shoushan-temple2.jpg.jpg", shape: "shape-arch", caption: "照片 1：廟前公園" },
+                    { src: "image/wufu-temple4.jpg", shape: "shape-leaf", caption: "照片 2：九龍壁、神黿與仙鶴" }
+                ]
+            }
+        };
+
+        function openDeityModal(key) {
+            const data = deityData[key];
+            if (!data) return;
+
+            document.getElementById("deityModalTitle").textContent = data.title;
+            document.getElementById("deityModalIntro").textContent = data.intro;
+
+            const gallery = document.getElementById("deityGallery");
+            gallery.innerHTML = data.photos.map(photo => `
+                <figure class="deity-gallery-item">
+                    <div class="deity-photo-wrap ${photo.shape}">
+                        <img src="${photo.src}" alt="${photo.caption}">
+                    </div>
+                    <figcaption>${photo.caption}</figcaption>
+                </figure>
+            `).join("");
+
+            document.getElementById("deityModal").classList.add("show");
+        }
+
+        function closeDeityModal() {
+            document.getElementById("deityModal").classList.remove("show");
+        }
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closeDeityModal();
+        });
+    </script>
+</body>
+</html>

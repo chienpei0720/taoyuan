@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>活動節慶｜走進桃仔園</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 活動節慶：四季時間軸排版 */
+        .event-timeline {
+            position: relative;
+            max-width: 960px;
+            margin: 1rem auto 2rem;
+            padding-left: 2.5rem;
+        }
+
+        /* 左側垂直虛線 */
+        .event-timeline::before {
+            content: "";
+            position: absolute;
+            left: 16px;
+            top: 10px;
+            bottom: 10px;
+            width: 3px;
+            border-left: 3px dashed #cbd2cc;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.8rem;
+            scroll-margin-top: 100px;
+        }
+
+        /* 左側圓形月份/季節徽章 */
+        .timeline-dot {
+            position: absolute;
+            left: -2.5rem;
+            top: 1.4rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #c88a5a;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            border: 3px solid #f7f6f2;
+            z-index: 2;
+        }
+
+        .timeline-dot.spring { background-color: #7ea182; }
+        .timeline-dot.summer { background-color: #d98254; }
+        .timeline-dot.autumn { background-color: #c49b56; }
+        .timeline-dot.winter { background-color: #6b8899; }
+
+        /* 時間軸卡片本體：左文字 + 右（照片＋看海報按鈕） */
+        .timeline-card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.4rem 1.7rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 1.6rem;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .timeline-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* 右側區塊：照片 + 下方按鈕 */
+        .timeline-media {
+            flex: 0 0 240px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .timeline-img-wrap {
+            width: 100%;
+            height: 165px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #f0eee8;
+        }
+
+        .timeline-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .timeline-card:hover .timeline-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        /* 照片正下方的「查看活動海報」按鈕 */
+        .poster-btn {
+            width: 100%;
+            padding: 0.55rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #d98254;
+            background-color: #fff6f1;
+            color: #c8642f;
+            font-size: 0.92rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .poster-btn:hover {
+            background-color: #e87a3e;
+            border-color: #e87a3e;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(232, 122, 62, 0.3);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .timeline-header h3 {
+            font-size: 1.35rem;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .timeline-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem 1.2rem;
+            background-color: #f6f4ee;
+            border-radius: 10px;
+            padding: 0.65rem 0.95rem;
+            margin-bottom: 0.85rem;
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        .timeline-card p.desc {
+            color: var(--text-sub);
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        /* 橘影跳動動畫 */
+        @keyframes orangePulse {
+            0% {
+                transform: translateY(0) scale(1);
+                box-shadow: 0 0 0 0 rgba(232, 122, 62, 0.85);
+                border-color: #e87a3e;
+            }
+            25% {
+                transform: translateY(-10px) scale(1.018);
+                box-shadow: 0 12px 30px 8px rgba(232, 122, 62, 0.5);
+                border-color: #e87a3e;
+            }
+            55% {
+                transform: translateY(0) scale(1);
+                box-shadow: 0 0 0 14px rgba(232, 122, 62, 0.18);
+                border-color: #e87a3e;
+            }
+            100% {
+                transform: translateY(0) scale(1);
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+                border-color: var(--border-color);
+            }
+        }
+
+        .timeline-item.highlight-orange .timeline-card {
+            animation: orangePulse 1.4s ease-out !important;
+        }
+
+        /* 海報放大預覽燈箱 */
+        .poster-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .poster-lightbox.show {
+            display: flex;
+        }
+
+        .poster-lightbox-inner {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .poster-lightbox-inner img {
+            max-width: 90vw;
+            max-height: 82vh;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain !important;
+            border-radius: 10px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            background: #fff;
+        }
+
+        .poster-lightbox-caption {
+            color: #fff;
+            margin-top: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .poster-lightbox-close {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: #fff;
+            color: #333;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 手機與平板版自動改成上圖下文 */
+        @media (max-width: 720px) {
+            .timeline-card {
+                flex-direction: column-reverse;
+                align-items: stretch;
+                gap: 1.1rem;
+            }
+            .timeline-media {
+                flex: none;
+                width: 100%;
+            }
+            .timeline-img-wrap {
+                height: 195px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .event-timeline {
+                padding-left: 2.1rem;
+            }
+            .timeline-dot {
+                left: -2.1rem;
+                width: 30px;
+                height: 30px;
+                font-size: 0.72rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">走進桃仔園</a>
+            <button class="menu-toggle" aria-label="切換選單">☰</button>
+            <nav class="main-nav">
+                <a href="index.html">首頁</a>
+
+                <div class="nav-item has-dropdown">
+                    <a href="taoyuan.html">關於桃園</a>
+                    <div class="dropdown-menu">
+                        <a href="taoyuan.html#geo">地理位置</a>
+                        <a href="taoyuan.html#history">歷史沿革</a>
+                        <a href="taoyuan.html#pond">埤塘文化</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="landmark.html">景點導覽</a>
+                    <div class="dropdown-menu">
+                        <a href="landmark.html#shimen">石門水庫</a>
+                        <a href="landmark.html#zhuwei">竹圍漁港</a>
+                        <a href="landmark.html#bade">八德埤塘公園</a>
+                        <a href="landmark.html#lalashan">拉拉山自然保護區</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="food.html">美食推薦</a>
+                    <div class="dropdown-menu">
+                        <a href="food.html#migan">龍岡米干</a>
+                        <a href="food.html#daxi">大溪豆干</a>
+                        <a href="food.html#cake">佳樂蛋糕</a>
+                        <a href="food.html#cookie">阿仁牛軋餅</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="event.html" class="active">活動節慶</a>
+                    <div class="dropdown-menu">
+                        <a href="event.html#migan-fest">龍岡米干節</a>
+                        <a href="event.html#daxi-daxi">大溪大禧</a>
+                        <a href="event.html#land-god">土地公國際民俗藝術節</a>
+                        <a href="event.html#iron-rose">鐵玫瑰音樂節</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="deity.html">廟宇文化</a>
+                    <div class="dropdown-menu">
+                        <a href="deity.html#jingfu">景福宮</a>
+                        <a href="deity.html#sanyuan">八德三元宮</a>
+                        <a href="deity.html#wufu">南崁五福宮</a>
+                        <a href="deity.html#shoushan">壽山巖觀音寺</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="aboutme.html">關於我</a>
+                    <div class="dropdown-menu">
+                        <a href="aboutme.html#reflection">心得</a>
+                        <a href="aboutme.html#references">參考文獻</a>
+                        <a href="aboutme.html#intro">自我介紹</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">活動節慶</h2>
+
+        <div class="event-timeline">
+            <!-- 春季：龍岡米干節 -->
+            <div class="timeline-item" id="migan-fest">
+                <div class="timeline-dot spring">4月</div>
+                <div class="timeline-card">
+                    <div class="timeline-content">
+                      <div class="timeline-header">
+                        <h3>龍岡米干節</h3>
+                          <span class="card-tag tag-sand">01｜春季</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <span><strong>舉辦月份：</strong>每年春季（國曆約 4 月）</span>
+                            <span><strong>主要地點：</strong>中壢區、平鎮區交界（忠貞新村文化園區、龍岡大操場一帶）</span>
+                        </div>
+                        <p class="desc">每年春季於中壢與平鎮交界的龍岡地區舉辦，以獨特的滇緬文化與米食料理為核心。活動期間不僅能品嚐道地米干與少數民族特色美食，還有熱鬧的潑水節祈福、火把節晚會與傳統服飾體驗，展現桃園多元族群共融的魅力。</p>
+                    </div>
+                    <div class="timeline-media">
+                        <div class="timeline-img-wrap">
+                            <img src="image/migan-fest.jpg" alt="龍岡米干節 活動照片">
+                        </div>
+                        <button type="button" class="poster-btn" onclick="openPoster('image/migan-fest-poster.jpg', '龍岡米干節 活動海報')">查看活動海報 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 夏季：大溪大禧 -->
+            <div class="timeline-item" id="daxi-daxi">
+                <div class="timeline-dot summer">7月</div>
+                <div class="timeline-card">
+                    <div class="timeline-content">
+                      <div class="timeline-header">
+                        <h3>大溪大禧</h3>
+                          <span class="card-tag tag-sand">02｜夏季</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <span><strong>舉辦月份：</strong>每年農曆六月（國曆約 7 月至 8 月間，關聖帝君聖誕前夕）</span>
+                            <span><strong>主要地點：</strong>大溪區（大溪老城區、大溪普濟堂周邊）</span>
+                        </div>
+                        <p class="desc">每年農曆六月二十四日關聖帝君聖誕前夕於大溪盛大登場，是桃園最具代表性的百年傳統民俗慶典。結合傳統社頭遶境、神將陣頭與當代設計美學，整座大溪老城區化身熱鬧的信仰與文化嘉年華，展現深厚的地方凝聚力。</p>
+                    </div>
+                    <div class="timeline-media">
+                        <div class="timeline-img-wrap">
+                            <img src="image/daxi-daxi.jpg" alt="大溪大禧 活動照片">
+                        </div>
+                        <button type="button" class="poster-btn" onclick="openPoster('image/daxi-daxi-poster.png', '大溪大禧 活動海報')">查看活動海報 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 秋季：土地公國際民俗藝術節 -->
+            <div class="timeline-item" id="land-god">
+                <div class="timeline-dot autumn">9月</div>
+                <div class="timeline-card">
+                    <div class="timeline-content">
+                      <div class="timeline-header">
+                        <h3>土地公國際民俗藝術節</h3>
+                          <span class="card-tag tag-sand">03｜秋季</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <span><strong>舉辦月份：</strong>每年秋季（國曆約 9 月前後，配合農曆八月十五土地公得道日）</span>
+                            <span><strong>主要地點：</strong>桃園區（桃園市政府府前廣場、桃園藝文廣場、土地公文化館周邊）</span>
+                        </div>
+                        <p class="desc">桃園擁有全臺密度最高的土地公廟宇，每年九月前後舉辦的土地公國際民俗藝術節，集結上百尊土地公神尊踩街遶境，並邀請國內外傳統表演團隊同台交流，將在地常民信仰轉化為兼具民俗技藝與國際視野的文化藝術節慶。</p>
+                    </div>
+                    <div class="timeline-media">
+                        <div class="timeline-img-wrap">
+                            <img src="image/land-god.jpeg" alt="土地公國際民俗藝術節 活動照片">
+                        </div>
+                        <button type="button" class="poster-btn" onclick="openPoster('image/land-god-poster.jpeg', '土地公國際民俗藝術節 活動海報')">查看活動海報 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 秋冬：鐵玫瑰音樂節 -->
+            <div class="timeline-item" id="iron-rose">
+                <div class="timeline-dot winter">10月</div>
+                <div class="timeline-card">
+                    <div class="timeline-content">
+                      <div class="timeline-header">
+                        <h3>鐵玫瑰音樂節</h3>
+                          <span class="card-tag tag-sand">04｜秋冬</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <span><strong>舉辦月份：</strong>每年秋冬之際（國曆約 10 月至 12 月）</span>
+                            <span><strong>主要地點：</strong>大園區（桃園陽光劇場為主場地）</span>
+                        </div>
+                        <p class="desc">桃園年度最具指標性的大型流行與獨立音樂盛會，每年秋冬之際於桃園陽光劇場等場地熱力開唱。除了邀請國內外知名樂團與歌手輪番演出，也透過熱音賞發掘新秀音樂人，並結合文創市集，成為北臺灣樂迷必訪的音樂盛典。</p>
+                    </div>
+                    <div class="timeline-media">
+                        <div class="timeline-img-wrap">
+                            <img src="image/iron-rose.jpeg" alt="鐵玫瑰音樂節 活動照片">
+                        </div>
+                        <button type="button" class="poster-btn" onclick="openPoster('image/iron-rose-poster.jpg', '鐵玫瑰音樂節 活動海報')">查看活動海報 →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 海報放大預覽燈箱 -->
+    <div id="posterLightbox" class="poster-lightbox" onclick="if (event.target === this) closePoster()">
+        <div class="poster-lightbox-inner">
+            <button type="button" class="poster-lightbox-close" aria-label="關閉海報" onclick="closePoster()">&times;</button>
+            <img id="posterLightboxImg" src="" alt="">
+            <div id="posterLightboxCaption" class="poster-lightbox-caption"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 走進桃仔園｜網頁設計 運傳3A 陳謙霈</p>
+    </footer>
+
+    <button id="backToTop" aria-label="回到頂部">↑</button>
+    <script src="js/main.js"></script>
+    <script>
+        /* 點按鈕查看海報大圖 */
+        function openPoster(src, caption) {
+            document.getElementById("posterLightboxImg").src = src;
+            document.getElementById("posterLightboxImg").alt = caption;
+            document.getElementById("posterLightboxCaption").textContent = caption;
+            document.getElementById("posterLightbox").classList.add("show");
+        }
+
+        function closePoster() {
+            document.getElementById("posterLightbox").classList.remove("show");
+        }
+
+        /* 橘影跳動動畫 */
+        function highlightTimelineItem(id) {
+            const target = document.getElementById(id);
+            if (!target || !target.classList.contains("timeline-item")) return;
+
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+
+            setTimeout(() => {
+                target.classList.remove("highlight-orange");
+                void target.offsetWidth;
+                target.classList.add("highlight-orange");
+
+                setTimeout(() => {
+                    target.classList.remove("highlight-orange");
+                }, 1500);
+            }, 150);
+        }
+
+        function triggerFromHash() {
+            const hash = window.location.hash.replace("#", "").trim();
+            if (hash) highlightTimelineItem(hash);
+        }
+
+        document.addEventListener("DOMContentLoaded", triggerFromHash);
+        window.addEventListener("hashchange", triggerFromHash);
+
+        document.querySelectorAll('.dropdown-menu a[href^="event.html#"]').forEach(link => {
+            link.addEventListener("click", function () {
+                const targetId = this.getAttribute("href").split("#")[1];
+                if (targetId) {
+                    setTimeout(() => highlightTimelineItem(targetId), 50);
+                }
+            });
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closePoster();
+        });
+    </script>
+</body>
+</html>

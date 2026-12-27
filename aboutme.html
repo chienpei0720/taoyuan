@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>關於我｜走進桃仔園</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 關於我：清爽左對齊雜誌編輯風標題區 */
+        .about-header {
+            max-width: 1100px;
+            margin: 1rem auto 2.2rem;
+            padding: 0 0 1.8rem;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+
+        .about-header-left .hero-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #c8642f;
+            background: #fff2ea;
+            border: 1px solid #f4d6c4;
+            padding: 0.22rem 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 0.65rem;
+        }
+
+        .about-header-left h1 {
+            font-size: clamp(2rem, 3.8vw, 2.6rem);
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 0.04em;
+            margin-bottom: 0.4rem;
+        }
+
+        .about-header-left p {
+            color: var(--text-sub);
+            font-size: 0.96rem;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* 右側精簡作者標籤群 */
+        .about-header-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .meta-pill {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.4rem 0.9rem;
+            font-size: 0.88rem;
+            color: var(--text-sub);
+        }
+
+        .meta-pill strong {
+            color: var(--text-main);
+        }
+
+        /* 雙欄置中精緻紀錄卡片（溫潤米灰底色） */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 780px;
+            margin: 1rem auto 0;
+        }
+
+        .about-card {
+            background: #f1ede4;
+            border: 1px solid #dfd9c9;
+            border-top: 5px solid var(--color-blue);
+            border-radius: 18px;
+            padding: 2.6rem 2rem 2.2rem;
+            box-shadow: 0 8px 22px rgba(43, 51, 43, 0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: space-between;
+            gap: 1.6rem;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            scroll-margin-top: 110px;
+        }
+
+        .about-card:nth-child(2) {
+            border-top-color: var(--color-moss);
+        }
+
+        .about-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(43, 51, 43, 0.12);
+        }
+
+        .about-card-num {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1;
+            margin-bottom: 0.65rem;
+            font-family: Georgia, serif;
+        }
+
+        .about-card h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+            letter-spacing: 0.06em;
+        }
+
+        .about-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 999px;
+            background-color: #ffffff;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.94rem;
+            font-weight: 600;
+            font-family: inherit;
+            border: 1px solid #d9d3c3;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .about-btn:hover {
+            background-color: #e87a3e;
+            border-color: #e87a3e;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(232, 122, 62, 0.32);
+        }
+
+        /* 橘影跳動動畫（點上方下拉選單時觸發） */
+        @keyframes orangePulseAbout {
+            0% {
+                transform: translateY(0) scale(1);
+                box-shadow: 0 0 0 0 rgba(232, 122, 62, 0.85);
+                outline: 2px solid #e87a3e;
+            }
+            25% {
+                transform: translateY(-10px) scale(1.02);
+                box-shadow: 0 12px 30px 8px rgba(232, 122, 62, 0.48);
+                outline: 2px solid #e87a3e;
+            }
+            55% {
+                transform: translateY(0) scale(1);
+                box-shadow: 0 0 0 14px rgba(232, 122, 62, 0.16);
+                outline: 2px solid #e87a3e;
+            }
+            100% {
+                transform: translateY(0) scale(1);
+                box-shadow: 0 8px 22px rgba(43, 51, 43, 0.06);
+                outline: 2px solid transparent;
+            }
+        }
+
+        .about-card.highlight-orange {
+            animation: orangePulseAbout 1.4s ease-out !important;
+        }
+
+        /* 彈窗內部共用樣式 */
+        .about-modal-box {
+            max-width: 680px;
+        }
+
+        /* =========================================
+           製作心得：雜誌排版樣式
+           ========================================= */
+        .reflection-doc {
+            text-align: left;
+            padding: 0.4rem 0.2rem;
+        }
+
+        .reflection-badge {
+            display: inline-block;
+            background-color: var(--color-brick);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 0.22rem 0.65rem;
+            border-radius: 4px;
+            margin-bottom: 0.65rem;
+        }
+
+        .reflection-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 0 0 0.25rem 0;
+        }
+
+        .reflection-subtitle {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+            margin: 0 0 1.2rem 0;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .reflection-author-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-box .reflection-avatar {
+            width: 100px !important;
+            height: 100px !important;
+            max-height: 100px !important;
+            flex: 0 0 100px !important;
+            border-radius: 50% !important;
+            object-fit: cover !important;
+            object-position: center top !important;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 0 !important;
+        }
+
+        .reflection-author-info {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .reflection-author-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0 0 0.25rem 0;
+        }
+
+        .reflection-author-info p {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .reflection-heading {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            border-left: 3.5px solid var(--color-brick);
+            padding-left: 0.65rem;
+            margin: 1.35rem 0 0.6rem 0;
+            line-height: 1.3;
+        }
+
+        .reflection-text {
+            font-size: 0.94rem;
+            color: var(--text-main);
+            line-height: 1.8;
+            margin: 0 0 0.6rem 0;
+        }
+
+        .reflection-list {
+            margin: 0.4rem 0 0.8rem 1.2rem;
+            padding: 0;
+        }
+
+        .reflection-list li {
+            font-size: 0.93rem;
+            color: var(--text-main);
+            line-height: 1.8;
+            margin-bottom: 0.45rem;
+        }
+
+        /* 參考文獻彈窗內部清單樣式 */
+        .ref-group-title {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin: 1.2rem 0 0.75rem;
+            padding-left: 0.65rem;
+            border-left: 4px solid #e87a3e;
+        }
+
+        .ref-group-title:first-of-type {
+            margin-top: 0.4rem;
+        }
+
+        .ref-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .ref-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            background: #fbfaf7;
+            border: 1px solid #e8e4da;
+            border-radius: 12px;
+            padding: 0.9rem 1.15rem;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .ref-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+            border-color: #e87a3e;
+        }
+
+        .ref-item-info {
+            min-width: 0;
+        }
+
+        .ref-item-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.15rem;
+        }
+
+        .ref-item-desc {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            line-height: 1.45;
+        }
+
+        .ref-arrow {
+            flex-shrink: 0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            background: #fff2ea;
+            color: #c8642f;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .ref-item:hover .ref-arrow {
+            background: #e87a3e;
+            color: #ffffff;
+        }
+
+        @media (max-width: 640px) {
+            .about-header {
+                align-items: flex-start;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .reflection-author-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .ref-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">走進桃仔園</a>
+            <button class="menu-toggle" aria-label="切換選單">☰</button>
+            <nav class="main-nav">
+                <a href="index.html">首頁</a>
+
+                <div class="nav-item has-dropdown">
+                    <a href="taoyuan.html">關於桃園</a>
+                    <div class="dropdown-menu">
+                        <a href="taoyuan.html#geo">地理位置</a>
+                        <a href="taoyuan.html#history">歷史沿革</a>
+                        <a href="taoyuan.html#pond">埤塘文化</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="landmark.html">景點導覽</a>
+                    <div class="dropdown-menu">
+                        <a href="landmark.html#shimen">石門水庫</a>
+                        <a href="landmark.html#zhuwei">竹圍漁港</a>
+                        <a href="landmark.html#bade">八德埤塘公園</a>
+                        <a href="landmark.html#lalashan">拉拉山自然保護區</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="food.html">美食推薦</a>
+                    <div class="dropdown-menu">
+                        <a href="food.html#migan">龍岡米干</a>
+                        <a href="food.html#daxi">大溪豆干</a>
+                        <a href="food.html#cake">佳樂蛋糕</a>
+                        <a href="food.html#cookie">阿仁牛軋餅</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="event.html">活動節慶</a>
+                    <div class="dropdown-menu">
+                        <a href="event.html#migan-fest">龍岡米干節</a>
+                        <a href="event.html#daxi-daxi">大溪大禧</a>
+                        <a href="event.html#land-god">土地公國際民俗藝術節</a>
+                        <a href="event.html#iron-rose">鐵玫瑰音樂節</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="deity.html">廟宇文化</a>
+                    <div class="dropdown-menu">
+                        <a href="deity.html#jingfu">景福宮</a>
+                        <a href="deity.html#sanyuan">八德三元宮</a>
+                        <a href="deity.html#wufu">南崁五福宮</a>
+                        <a href="deity.html#shoushan">壽山巖觀音寺</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="aboutme.html" class="active">關於我</a>
+                    <div class="dropdown-menu">
+                        <a href="aboutme.html#reflection">心得</a>
+                        <a href="aboutme.html#references">參考文獻</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 左對齊雜誌編輯風標題區 -->
+        <section class="about-header">
+            <div class="about-header-left">
+                <span class="hero-badge">網站製作紀錄</span>
+                <h1>關於我</h1>
+            </div>
+            <div class="about-header-meta">
+                <span class="meta-pill"><strong>作者：</strong>陳謙霈</span>
+                <span class="meta-pill"><strong>課程：</strong>網頁設計</span>
+            </div>
+        </section>
+
+        <div class="about-grid">
+            <article class="about-card" id="reflection">
+                <div>
+                    <div class="about-card-num">01</div>
+                    <h3>心得</h3>
+                </div>
+                <button type="button" class="about-btn" onclick="openAboutModal('reflectionModal')">點我查看 →</button>
+            </article>
+
+            <article class="about-card" id="references">
+                <div>
+                    <div class="about-card-num">02</div>
+                    <h3>參考文獻</h3>
+                </div>
+                <button type="button" class="about-btn" onclick="openAboutModal('refModal')">點我查看 →</button>
+            </article>
+        </div>
+    </main>
+
+    <!-- 01 心得 彈窗卡片 -->
+    <div class="landmark-modal" id="reflectionModal" onclick="closeAboutModal(event, 'reflectionModal')">
+        <div class="modal-box about-modal-box">
+            <button type="button" class="modal-close" aria-label="關閉視窗" onclick="closeAboutModal(null, 'reflectionModal')">&times;</button>
+            <div class="reflection-doc">
+                <span class="reflection-badge">REFLECTION</span>
+                <h3 class="reflection-title">專案製作心得</h3>
+                
+
+                <div class="reflection-author-card">
+                    <!-- 如果暫時不放頭像，直接把下面這行 <img> 刪掉即可 -->
+                    <img src="image/me.jpg" alt="作者陳謙霈" class="reflection-avatar">
+                    <div class="reflection-author-info">
+                        <h4>走進桃仔園｜網站製作人</h4>
+                        <p>我出生在桃園，希望透過這次網頁設計課程，整理一份帶大家認識家鄉桃園景點、美食與廟宇文化的網站。</p>
+                    </div>
+                </div>
+
+                <h4 class="reflection-heading">為什麼選擇這個主題？</h4>
+                <p class="reflection-text">
+                    當初會選擇「桃園」作為網頁設計的主題，是因為想透過自己的視角，重新認識這座既有豐富埤塘歷史、又有多元族群美食與廟宇文化的城市。希望透過這個網站乾淨好讀的排版與互動設計，讓來逛網站的人都能快速找到桃園值得探索的景點、活動與在地風味。
+                </p>
+
+                <h4 class="reflection-heading">製作過程中的收穫與挑戰</h4>
+                <ul class="reflection-list">
+                    <li><strong>從零開始的網站規劃：</strong>從一開始的架構發想、蒐集景點與廟宇文化資料，到後來一步步調整配色和每一頁的風格版面，每一頁都是慢慢修改、磨出來的。</li>
+                    <li><strong>導覽列與互動元件實作：</strong>在實作過程中遇到不少挑戰，像是導覽列下拉選單的排版，以及製作分頁切換、彈窗卡片和跳轉高亮動畫。</li>
+                    <li><strong>除錯與排版思維：</strong>透過不斷除錯與修正，我對 HTML、CSS 有了更多的理解，也學會怎麼把資訊排得更清楚、更好讀。</li>
+                </ul>
+
+                <h4 class="reflection-heading">結語</h4>
+                <p class="reflection-text">
+                    這次完成整個網站後真的很有成就感，能把我的家鄉桃園整理成一個完整的網站作品。最後更謝謝老師這學期的指導，讓我受益良多！
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 02 參考文獻 彈窗卡片 -->
+    <div class="landmark-modal" id="refModal" onclick="closeAboutModal(event, 'refModal')">
+        <div class="modal-box about-modal-box">
+            <button type="button" class="modal-close" aria-label="關閉視窗" onclick="closeAboutModal(null, 'refModal')">&times;</button>
+            <h3>參考文獻</h3>
+            <div class="modal-info-box">
+                整理本網站撰寫與製作時所參考來源。
+            </div>
+
+            <h4 class="ref-group-title">官方觀光與市政資料</h4>
+            <div class="ref-list">
+                <a class="ref-item" href="https://travel.tycg.gov.tw/zh-tw/travel/temple-blessing-tour" target="_blank" rel="noopener noreferrer">
+                    <div class="ref-item-info">
+                        <div class="ref-item-title">桃園觀光導覽局</div>
+                        <div class="ref-item-desc">桃園市景點、節慶活動與宮廟祈福旅遊路線介紹。</div>
+                    </div>
+                    <span class="ref-arrow">前往 →</span>
+                </a>
+
+                <a class="ref-item" href="https://www.taiwan.net.tw/m1.aspx?sno=0001107" target="_blank" rel="noopener noreferrer">
+                    <div class="ref-item-info">
+                        <div class="ref-item-title">交通部觀光署 - 桃園</div>
+                        <div class="ref-item-desc">桃園市整體觀光特色、交通與熱門景點官方介紹。</div>
+                    </div>
+                    <span class="ref-arrow">前往 →</span>
+                </a>
+
+                <a class="ref-item" href="https://www.tycg.gov.tw/cp.aspx?n=35" target="_blank" rel="noopener noreferrer">
+                    <div class="ref-item-info">
+                        <div class="ref-item-title">桃園市政府 - 土地</div>
+                        <div class="ref-item-desc">桃園市地理位置、面積、地形與地質等基礎資料。</div>
+                    </div>
+                    <span class="ref-arrow">前往 →</span>
+                </a>
+            </div>
+
+            <h4 class="ref-group-title">廟宇與節慶文化資料</h4>
+            <div class="ref-list">
+                <a class="ref-item" href="https://tlc.tyc.edu.tw/temple-list/" target="_blank" rel="noopener noreferrer">
+                    <div class="ref-item-info">
+                        <div class="ref-item-title">品桃園 - 宮廟巡禮</div>
+                        <div class="ref-item-desc">桃園在地百年宮廟、信仰特色與文化巡禮彙整。</div>
+                    </div>
+                    <span class="ref-arrow">前往 →</span>
+                </a>
+
+                <a class="ref-item" href="https://culture.tycg.gov.tw/" target="_blank" rel="noopener noreferrer">
+                    <div class="ref-item-info">
+                        <div class="ref-item-title">桃園市政府文化局</div>
+                        <div class="ref-item-desc">大溪大禧、土地公國際民俗藝術節與鐵玫瑰音樂節等藝文活動資訊。</div>
+                    </div>
+                    <span class="ref-arrow">前往 →</span>
+                </a>
+
+                <a class="ref-item" href="https://www.tycg.gov.tw/" target="_blank" rel="noopener noreferrer">
+                    <div class="ref-item-info">
+                        <div class="ref-item-title">桃園市政府全球資訊網</div>
+                        <div class="ref-item-desc">桃園市行政區劃、歷史沿革與市政公開資料。</div>
+                    </div>
+                    <span class="ref-arrow">前往 →</span>
+                </a>
+            </div>
+
+            <h4 class="ref-group-title">文化資產與自然生態補充</h4>
+            <div class="ref-list">
+                <a class="ref-item" href="https://nchdb.boch.gov.tw/" target="_blank" rel="noopener noreferrer">
+                    <div class="ref-item-info">
+                        <div class="ref-item-title">國家文化資產網</div>
+                        <div class="ref-item-desc">桃園景福宮、南崁五福宮與壽山巖觀音寺等古蹟歷史沿革查詢。</div>
+                    </div>
+                    <span class="ref-arrow">前往 →</span>
+                </a>
+
+                <a class="ref-item" href="https://www.forest.gov.tw/" target="_blank" rel="noopener noreferrer">
+                    <div class="ref-item-info">
+                        <div class="ref-item-title">農業部林業及自然保育署</div>
+                        <div class="ref-item-desc">拉拉山自然保護區巨木群生態與相關保育資訊。</div>
+                    </div>
+                    <span class="ref-arrow">前往 →</span>
+                </a>
+            </div>
+
+            <h4 class="ref-group-title">圖片素材與網頁技術</h4>
+            <div class="ref-list">
+                
+                <a class="ref-item" href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">
+                    <div class="ref-item-info">
+                        <div class="ref-item-title">Google Fonts</div>
+                        <div class="ref-item-desc">全站標題與內文所用字體資源（如 Noto Serif TC、Noto Sans TC）。</div>
+                    </div>
+                    <span class="ref-arrow">前往 →</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 走進桃仔園｜網頁設計 運傳3A 陳謙霈</p>
+    </footer>
+
+    <button id="backToTop" aria-label="回到頂部">↑</button>
+    <script src="js/main.js"></script>
+    <script>
+        /* 彈窗卡片開關（心得、參考文獻共用） */
+        function openAboutModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.add("show");
+        }
+
+        function closeAboutModal(e, modalId) {
+            if (!e || e.target.id === modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) modal.classList.remove("show");
+            }
+        }
+
+        /* 橘影跳動動畫 */
+        function highlightAboutCard(id) {
+            const target = document.getElementById(id);
+            if (!target || !target.classList.contains("about-card")) return;
+
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+
+            setTimeout(() => {
+                target.classList.remove("highlight-orange");
+                void target.offsetWidth;
+                target.classList.add("highlight-orange");
+
+                setTimeout(() => {
+                    target.classList.remove("highlight-orange");
+                }, 1500);
+            }, 150);
+        }
+
+        function triggerAboutHash() {
+            const hash = window.location.hash.replace("#", "").trim();
+            if (hash) highlightAboutCard(hash);
+        }
+
+        document.addEventListener("DOMContentLoaded", triggerAboutHash);
+        window.addEventListener("hashchange", triggerAboutHash);
+
+        document.querySelectorAll('.dropdown-menu a[href^="aboutme.html#"]').forEach(link => {
+            link.addEventListener("click", function () {
+                const targetId = this.getAttribute("href").split("#")[1];
+                if (targetId) {
+                    setTimeout(() => highlightAboutCard(targetId), 50);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

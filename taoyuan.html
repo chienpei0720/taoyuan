@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>關於桃園｜走進桃仔園</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 關於桃園：左右雙欄雜誌封面風頂部 */
+        .ty-hero {
+            background: none;
+            color: var(--text-main);
+            box-shadow: none;
+            border-radius: 0;
+            padding: 2.8rem 1.5rem 2.2rem;
+            margin: 0 auto;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            text-align: left;
+        }
+
+        .ty-hero-text .hero-badge {
+            display: inline-block;
+            padding: 0.25rem 0.85rem;
+            border-radius: 6px;
+            background: #e6eff0;
+            border: 1px solid #cddbdd;
+            color: #466669;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.8rem;
+        }
+
+        .ty-hero-text h1 {
+            font-size: clamp(2.1rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.7rem;
+            color: var(--text-main);
+        }
+
+        .ty-hero-text p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-sub);
+            margin: 0;
+        }
+
+        /* 右側：會動的 TAOYUAN 桃園特色小動畫卡片 */
+        .ty-anim-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(43, 51, 43, 0.12);
+            border: 4px solid #ffffff;
+            background: linear-gradient(160deg, #e8f3f1 0%, #f9f5eb 55%, #fdeee3 100%);
+            height: 270px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .ty-pond-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 64px;
+            background: linear-gradient(to top, rgba(136, 150, 150, 0.28), rgba(136, 150, 150, 0.05));
+            border-radius: 50% 50% 0 0 / 28px 28px 0 0;
+        }
+
+        .ty-anim-title {
+            position: relative;
+            z-index: 2;
+            font-size: clamp(2.1rem, 3.8vw, 2.8rem);
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            color: #2b332b;
+            text-shadow: 0 4px 0 rgba(255, 255, 255, 0.9);
+            display: flex;
+            gap: 0.04em;
+        }
+
+        .ty-anim-title span {
+            display: inline-block;
+            animation: letterBounce 2.4s ease-in-out infinite;
+        }
+
+        .ty-anim-title span:nth-child(2) { animation-delay: 0.1s; color: #bc6c25; }
+        .ty-anim-title span:nth-child(3) { animation-delay: 0.2s; }
+        .ty-anim-title span:nth-child(4) { animation-delay: 0.3s; color: #5f7161; }
+        .ty-anim-title span:nth-child(5) { animation-delay: 0.4s; }
+        .ty-anim-title span:nth-child(6) { animation-delay: 0.5s; color: #e87a3e; }
+        .ty-anim-title span:nth-child(7) { animation-delay: 0.6s; }
+
+        .ty-anim-sub {
+            position: relative;
+            z-index: 2;
+            margin-top: 0.35rem;
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            color: #6b766c;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 0.18rem 0.85rem;
+            border-radius: 999px;
+        }
+
+        .ty-icon {
+            position: absolute;
+            z-index: 3;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .icon-plane {
+            font-size: 2rem;
+            top: 22px;
+            left: -40px;
+            animation: flyAcross 7s linear infinite;
+        }
+
+        .icon-peach {
+            font-size: 2.3rem;
+            bottom: 34px;
+            left: 10%;
+            animation: bobBounce 2.6s ease-in-out infinite;
+        }
+
+        .icon-baseball {
+            font-size: 2rem;
+            top: 32px;
+            right: 11%;
+            animation: ballSpinBounce 3s ease-in-out infinite;
+        }
+
+        .icon-fish {
+            font-size: 1.9rem;
+            bottom: 18px;
+            right: 14%;
+            animation: fishSwim 4.5s ease-in-out infinite;
+        }
+
+        .icon-tofu {
+            bottom: 46px;
+            right: 26%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            animation: tofuWiggle 3.2s ease-in-out infinite;
+        }
+
+        .tofu-piece {
+            width: 24px;
+            height: 15px;
+            background: linear-gradient(145deg, #6e472b, #4a2e1a);
+            border: 1.5px solid #8c6244;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .tofu-stick {
+            width: 3px;
+            height: 14px;
+            background: #d2b48c;
+            border-radius: 2px;
+        }
+
+        @keyframes letterBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        @keyframes flyAcross {
+            0% { transform: translate(0, 18px) rotate(-12deg); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translate(520px, -22px) rotate(-12deg); opacity: 0; }
+        }
+
+        @keyframes bobBounce {
+            0%, 100% { transform: translateY(0) rotate(-6deg); }
+            50% { transform: translateY(-12px) rotate(6deg); }
+        }
+
+        @keyframes ballSpinBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-11px) rotate(180deg); }
+        }
+
+        @keyframes fishSwim {
+            0%, 100% { transform: translateX(0) scaleX(1); }
+            45% { transform: translateX(-70px) scaleX(1); }
+            50% { transform: translateX(-70px) scaleX(-1); }
+            95% { transform: translateX(0) scaleX(-1); }
+        }
+
+        @keyframes tofuWiggle {
+            0%, 100% { transform: rotate(-6deg) translateY(0); }
+            50% { transform: rotate(6deg) translateY(-8px); }
+        }
+
+        /* 精緻膠囊式分頁切換列 */
+        .ty-tabs-wrap {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 1.8rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .ty-tabs {
+            display: inline-flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: #ffffff;
+            padding: 0.45rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+        }
+
+        .ty-tab-btn {
+            background-color: transparent;
+            color: var(--text-sub);
+            border: none;
+            border-radius: 999px;
+            padding: 0.6rem 1.45rem;
+            font-size: 0.96rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .ty-tab-btn:hover {
+            color: var(--text-main);
+            background-color: #f3f1eb;
+        }
+
+        .ty-tab-btn.active {
+            background-color: #e87a3e;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(232, 122, 62, 0.35);
+        }
+
+        /* 內容面板 */
+        .ty-panel {
+            display: none;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.045);
+            animation: fadeInTab 0.35s ease;
+        }
+
+        .ty-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            padding-bottom: 1.1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px dashed #dfdbd0;
+        }
+
+        .panel-head h3 {
+            font-size: 1.55rem;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        /* 重點數字卡（地理位置 & 埤塘文化） */
+        .ty-stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .ty-stat-card {
+            background: #f8f6f1;
+            border: 1px solid #e6e2d8;
+            border-radius: 14px;
+            padding: 1rem 1.1rem;
+            text-align: center;
+        }
+
+        .ty-stat-card .num {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-brick);
+            line-height: 1.25;
+        }
+
+        .ty-stat-card .lbl {
+            display: block;
+            font-size: 0.84rem;
+            color: var(--text-sub);
+            margin-top: 0.25rem;
+        }
+
+        /* 2 欄細節卡片 */
+        .ty-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .ty-info-item {
+            background-color: #fbfaf7;
+            border: 1px solid #e8e4da;
+            border-left: 4px solid var(--color-blue);
+            border-radius: 12px;
+            padding: 1.2rem 1.35rem;
+            line-height: 1.75;
+            color: var(--text-sub);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .ty-info-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        .ty-info-item h4 {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 0.45rem;
+        }
+
+        .ty-info-item.full-width {
+            grid-column: 1 / -1;
+            border-left-color: #e87a3e;
+        }
+
+        /* 北桃園／南桃園 生活圈標籤 */
+        .zone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+            margin-top: 0.7rem;
+        }
+
+        .zone-box {
+            background: #ffffff;
+            border: 1px solid #e6e2d8;
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+        }
+
+        .zone-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.15rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.45rem;
+        }
+
+        .zone-tag.north {
+            background: #e6eff0;
+            color: #466669;
+        }
+
+        .zone-tag.south {
+            background: #fceee6;
+            color: #b85d2e;
+        }
+
+        /* 歷史沿革：優雅直式年代軸 */
+        .ty-history-timeline {
+            position: relative;
+            padding-left: 2.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .ty-history-timeline::before {
+            content: "";
+            position: absolute;
+            left: 9px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--color-blue), #e87a3e);
+        }
+
+        .history-step {
+            position: relative;
+            background: #fbfaf7;
+            border: 1px solid #e8e4da;
+            border-radius: 14px;
+            padding: 1.2rem 1.4rem;
+            margin-bottom: 1.25rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .history-step:hover {
+            transform: translateX(4px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        .history-step::before {
+            content: "";
+            position: absolute;
+            left: -2.2rem;
+            top: 1.45rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #e87a3e;
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 0 2px #e87a3e;
+        }
+
+        .history-era {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #c8642f;
+            background: #fff2ea;
+            padding: 0.18rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 0.45rem;
+        }
+
+        .history-step h4 {
+            font-size: 1.12rem;
+            color: var(--text-main);
+            margin-bottom: 0.4rem;
+        }
+
+        .history-step p {
+            color: var(--text-sub);
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .ty-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 1.5rem;
+                padding: 2rem 1.5rem 1.5rem;
+            }
+            .ty-anim-card {
+                height: 220px;
+            }
+            .ty-tabs-wrap {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .ty-panel {
+                padding: 1.4rem 1.2rem;
+            }
+            .ty-tab-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">走進桃仔園</a>
+            <button class="menu-toggle" aria-label="切換選單">☰</button>
+            <nav class="main-nav">
+                <a href="index.html">首頁</a>
+
+                <div class="nav-item has-dropdown">
+                    <a href="taoyuan.html" class="active">關於桃園</a>
+                    <div class="dropdown-menu">
+                        <a href="taoyuan.html#geo">地理位置</a>
+                        <a href="taoyuan.html#history">歷史沿革</a>
+                        <a href="taoyuan.html#pond">埤塘文化</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="landmark.html">景點導覽</a>
+                    <div class="dropdown-menu">
+                        <a href="landmark.html#shimen">石門水庫</a>
+                        <a href="landmark.html#zhuwei">竹圍漁港</a>
+                        <a href="landmark.html#bade">八德埤塘公園</a>
+                        <a href="landmark.html#lalashan">拉拉山自然保護區</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="food.html">美食推薦</a>
+                    <div class="dropdown-menu">
+                        <a href="food.html#migan">龍岡米干</a>
+                        <a href="food.html#daxi">大溪豆干</a>
+                        <a href="food.html#cake">佳樂蛋糕</a>
+                        <a href="food.html#cookie">阿仁牛軋餅</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="event.html">活動節慶</a>
+                    <div class="dropdown-menu">
+                        <a href="event.html#migan-fest">龍岡米干節</a>
+                        <a href="event.html#daxi-daxi">大溪大禧</a>
+                        <a href="event.html#land-god">土地公國際民俗藝術節</a>
+                        <a href="event.html#iron-rose">鐵玫瑰音樂節</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="deity.html">廟宇文化</a>
+                    <div class="dropdown-menu">
+                        <a href="deity.html#jingfu">景福宮</a>
+                        <a href="deity.html#sanyuan">八德三元宮</a>
+                        <a href="deity.html#wufu">南崁五福宮</a>
+                        <a href="deity.html#shoushan">壽山巖觀音寺</a>
+                    </div>
+                </div>
+
+                <div class="nav-item has-dropdown">
+                    <a href="aboutme.html">關於我</a>
+                    <div class="dropdown-menu">
+                        <a href="aboutme.html#reflection">心得</a>
+                        <a href="aboutme.html#references">參考文獻</a>
+                        <a href="aboutme.html#intro">自我介紹</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 左右雙欄雜誌封面風頂部 -->
+    <section class="ty-hero">
+        <div class="ty-hero-text">
+            <span class="hero-badge">認識在地</span>
+            <h1>關於桃園</h1>
+            <p>從西北台地的地理條件、百年開墾的歷史軌跡，到獨一無二的千塘之鄉水利智慧，一次讀懂桃園的靈魂。</p>
+        </div>
+        <div class="ty-anim-card" aria-label="桃園特色小動畫">
+            <div class="ty-pond-wave"></div>
+
+            <div class="ty-icon icon-plane" title="桃園機場">✈️</div>
+            <div class="ty-icon icon-peach" title="拉拉山水蜜桃">🍑</div>
+            <div class="ty-icon icon-baseball" title="棒球">⚾</div>
+            <div class="ty-icon icon-fish" title="竹圍漁港／埤塘">🐟</div>
+            <div class="ty-icon icon-tofu" title="大溪豆干">
+                <div class="tofu-piece"></div>
+                <div class="tofu-piece"></div>
+                <div class="tofu-stick"></div>
+            </div>
+
+            <div class="ty-anim-title">
+                <span>T</span><span>A</span><span>O</span><span>Y</span><span>U</span><span>A</span><span>N</span>
+            </div>
+            <div class="ty-anim-sub">千塘之鄉・活力桃園</div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- 膠囊式分頁切換按鈕 -->
+        <div class="ty-tabs-wrap">
+            <div class="ty-tabs" role="tablist">
+                <button type="button" class="ty-tab-btn active" data-tab="geo" onclick="switchTyTab('geo')">地理位置</button>
+                <button type="button" class="ty-tab-btn" data-tab="history" onclick="switchTyTab('history')">歷史沿革</button>
+                <button type="button" class="ty-tab-btn" data-tab="pond" onclick="switchTyTab('pond')">埤塘文化</button>
+            </div>
+        </div>
+
+        <!-- 單元 01：地理位置 -->
+        <section class="ty-panel active" id="geo">
+            <div class="panel-head">
+                <h3>地理位置</h3>
+            </div>
+
+            <div class="ty-stats-row">
+                <div class="ty-stat-card">
+                    <span class="num">1,190</span>
+                    <span class="lbl">平方公里（總面積）</span>
+                </div>
+                <div class="ty-stat-card">
+                    <span class="num">13</span>
+                    <span class="lbl">個行政區</span>
+                </div>
+                <div class="ty-stat-card">
+                    <span class="num">復興區</span>
+                    <span class="lbl">最大區（約 330 km²）</span>
+                </div>
+                <div class="ty-stat-card">
+                    <span class="num">八德區</span>
+                    <span class="lbl">最小區（約 33 km²）</span>
+                </div>
+            </div>
+
+            <div class="ty-info-grid">
+                <div class="ty-info-item">
+                    <h4>區域位置</h4>
+                    <p>桃園市位於臺灣西北部，西面臺灣海峽、北接新北市、東臨宜蘭縣、南與新竹縣交界。</p>
+                    <p>&nbsp;</p>
+                    <p>境內擁有桃園國際機場、高鐵與多條國道貫穿，是北臺灣連接國際與南北往來的重要交通門戶。</p>
+                </div>
+                <div class="ty-info-item">
+                    <h4>地形與地質</h4>
+                    <p>大部分為連綿的丘陵台地，呈西北向東南之狹長形，臨山面海。</p>
+                    <p>&nbsp;</p>
+                    <p>大漢溪將本市分為兩部分：東南部山勢峻峭、西北部地勢平緩，為台地與階地，中北部以紅壤和黃壤混雜為主，沿海多風積土丘。</p>
+                </div>
+                <div class="ty-map-card">
+                    <img src="image/taopic.png" alt="桃園市行政區地圖">
+                    <span>桃園市 13 區行政區分布圖</span>
+                </div>
+
+                <div class="ty-info-item full-width">
+                    <h4>行政與兩大生活圈</h4>
+                    <p>以桃園區與中壢區為雙發展核心，展現多核心城市樣貌</p>
+                    <div class="zone-grid">
+                        <div class="zone-box">
+                            <span class="zone-tag north">北桃園生活圈</span>
+                            <p>桃園、龜山、八德、蘆竹、大園</p>
+                        </div>
+                        <div class="zone-box">
+                            <span class="zone-tag south">南桃園生活圈</span>
+                            <p>中壢、平鎮、楊梅、龍潭、新屋、觀音、大溪、復興</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 單元 02：歷史沿革 -->
+        <section class="ty-panel" id="history">
+            <div class="panel-head">
+                <h3>歷史沿革</h3>
+            </div>
+
+            <div class="ty-history-timeline">
+                <div class="history-step">
+                    <span class="history-era">清代康熙至乾隆</span>
+                    <h4>地名由來與早期開墾</h4>
+                    <p>早期為凱達格蘭族與泰雅族等原住民族的生活領域，舊稱「虎茅莊」。<br>清代漢人移民來臺開墾，因遍植桃樹、春日桃花盛開而得名「桃仔園」。</p>
+                </div>
+                <div class="history-step">
+                    <span class="history-era">1920 年｜日治時期</span>
+                    <h4>行政重劃與水利建設</h4>
+                    <p>設立新竹州，分設桃園、中壢與大溪三郡，奠定現代空間骨架。<br>同時期興建的桃園大圳串連台地水系，大幅提升農業灌溉效率，帶動地方產業發展。</p>
+                </div>
+                <div class="history-step">
+                    <span class="history-era">1950–1970 年代</span>
+                    <h4>戰後轉型與工業起飛</h4>
+                    <p>1950 年正式設立桃園縣。<br>隨著 1960 年代石門水庫完工，以及 1970 年代中山高、中正國際機場等十大建設啟用，桃園從傳統農業大縣快速轉型為工商與航空重鎮。</p>
+                </div>
+                <div class="history-step">
+                    <span class="history-era">2014 年至今</span>
+                    <h4>升格直轄市與多元人口</h4>
+                    <p>2014 年 12 月 25 日正式升格為第六個直轄市「桃園市」。<br>現設籍人口約 230 萬人，除閩、客、外省與原住民族群外，也成為全臺灣的東南亞移工與新住民人數最多的多元文化城市。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 單元 03：埤塘文化 -->
+        <section class="ty-panel" id="pond">
+            <div class="panel-head">
+                <h3>埤塘文化</h3>
+            </div>
+
+            <div class="ty-stats-row">
+                <div class="ty-stat-card">
+                    <span class="num">8,846 口</span>
+                    <span class="lbl">全盛時期埤塘總數</span>
+                </div>
+                <div class="ty-stat-card">
+                    <span class="num">200+ 口</span>
+                    <span class="lbl">現存貯水池</span>
+                </div>
+                <div class="ty-stat-card">
+                    <span class="num">千塘之鄉</span>
+                    <span class="lbl">桃園經典美稱</span>
+                </div>
+            </div>
+
+            <div class="ty-info-grid">
+                <div class="ty-info-item">
+                    <h4>千塘之鄉的由來</h4>
+                    <p>桃園台地地勢由東南向西北緩斜，溪流短促且蓄水不易。<br><br>先民開鑿大量人工蓄水池灌溉農田，贏得「千塘之鄉」的美稱。</p>
+                </div>
+                <div class="ty-info-item">
+                    <h4>生活與聚落核心</h4>
+                    <p>昔日有埤塘就有聚落，先民串連水圳形成層層相接的水利網絡。<br><br>除了灌溉與養魚，也是居民洗衣取水、凝聚地方信仰的重要場域。</p>
+                </div>
+                <div class="ty-map-card">
+                    <img src="image/pool.jpg" alt="埤塘">
+                </div>
+                <div class="ty-info-item full-width">
+                    <h4>現代轉型與生態保育</h4>
+                    <p>隨著桃園大圳與石門水庫完工，供水趨於穩定，現存約兩百餘口貯水池。近年市府積極推動埤塘活化，轉型為具備滯洪防災與生態遊憩功能的公園（如八德埤塘自然生態公園），讓百年水利智慧永續傳承。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 走進桃仔園｜網頁設計 運傳3A 陳謙霈</p>
+    </footer>
+
+    <button id="backToTop" aria-label="回到頂部">↑</button>
+    <script src="js/main.js"></script>
+    <script>
+        function switchTyTab(tabId) {
+            document.querySelectorAll(".ty-tab-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.tab === tabId);
+            });
+            document.querySelectorAll(".ty-panel").forEach(panel => {
+                panel.classList.toggle("active", panel.id === tabId);
+            });
+        }
+
+        function syncTabFromHash() {
+            const hash = window.location.hash.replace("#", "").trim();
+            if (["geo", "history", "pond"].includes(hash)) {
+                switchTyTab(hash);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", syncTabFromHash);
+        window.addEventListener("hashchange", syncTabFromHash);
+    </script>
+</body>
+</html>
