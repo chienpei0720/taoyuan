@@ -2360,6 +2360,89 @@ html, body {
         max-width: 100% !important;
         min-width: 0 !important;
     }
+/* =========================================
+   iOS / 手機版防爆版強制鎖定（放最底）
+   ========================================= */
+@media (max-width: 768px) {
+    html,
+    body {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        position: relative !important;
+    }
+
+    header {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0.65rem 0.75rem !important;
+        left: 0 !important;
+        right: 0 !important;
+    }
+
+    header .nav-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 0.4rem !important;
+    }
+
+    header .main-nav {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 0.2rem !important;
+    }
+
+    header .main-nav .nav-item,
+    header .main-nav > a {
+        flex: 0 1 auto !important;
+        max-width: 100% !important;
+    }
+
+    header .main-nav > a,
+    header .main-nav .nav-item > a {
+        font-size: 12.5px !important;
+        padding: 4px 6px !important;
+    }
+
+    /* 避免手機點開下拉選單把右邊撐出白邊 */
+    header .main-nav .dropdown-menu,
+    header .main-nav .nav-item:last-child .dropdown-menu {
+        position: static !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* 拍立得卡片在手機上不要用負位移/旋轉撐寬 */
+    .polaroid-grid,
+    .landmark-grid,
+    .card-grid,
+    .angle-grid {
+        width: 100% !important;
+        max-width: 100% !important;
+        grid-template-columns: 1fr !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .polaroid-card,
+    .polaroid-card.tilt-left,
+    .polaroid-card.tilt-right {
+        width: 100% !important;
+        max-width: 100% !important;
+        transform: none !important;
+    }
+
+    img {
+        max-width: 100% !important;
+    }
+}
 
     .container {
         padding: 1.1rem 0.9rem 2.5rem !important;
