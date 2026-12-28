@@ -2448,3 +2448,20 @@ html, body {
         padding: 1.1rem 0.9rem 2.5rem !important;
     }
 }
+@media (max-width: 768px) {
+    .nav-container > *,
+    .main-nav > *,
+    .polaroid-grid > *,
+    .media-list > *,
+    .landmark-grid > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .polaroid-card,
+    .media-row,
+    .peak-card {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
